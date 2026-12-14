@@ -1,0 +1,1130 @@
+{
+  "schema": "librem.layout.v1",
+  "revision": "layout-2026-12-07T03-58-07-889Z",
+  "units": "mm",
+  "status": "layout_confirmed_not_production_release",
+  "layout_frame": "+Z toward screen; Y- bottom connector edge, XY origin independent rear-cover center.",
+  "input_policy": "No original midframe or original inter-module translations used for search.",
+  "assumptions": {
+    "depth": 15,
+    "pairGap": 0.18,
+    "rear": 1.08,
+    "front": 0,
+    "portX": 0,
+    "portDepth": 3.25,
+    "pair_collision": "Fast envelope and original rear cover raster; final CAD export requires exact original rear cover collision checks and exact USB/loudspeaker check.",
+    "enclosure": "Unchanged Purism rear-cover STEP rigidly located on rear datum; 15 mm nominal front-to-back target."
+  },
+  "modules": [
+    {
+      "id": "screen",
+      "title": "显示总成",
+      "source_files": [
+        {
+          "path": "inputs/screen.step",
+          "sha256": "bd519cb0b1611ff72a9ef0f67f2ff63a59760f10c939c3f9b7e57b9a367058b4",
+          "id": "screen"
+        }
+      ],
+      "source_center_mm": [
+        0,
+        -1.5,
+        6.171108245849609
+      ],
+      "locked": true,
+      "geometry_quality": "发布 CAD",
+      "interface_proposal": null,
+      "pose": {
+        "x_mm": 0,
+        "y_mm": 0,
+        "z_mm": 12.871,
+        "yaw_deg": 0
+      },
+      "geometry_contract": "Normalize each source by subtracting source_center_mm, then apply local_to_layout_4x4.",
+      "local_to_layout_4x4": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          12.871
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "aabb_mm": [
+        -34.95,
+        -73.86,
+        10.742,
+        34.95,
+        73.86,
+        15
+      ]
+    },
+    {
+      "id": "main",
+      "title": "定制 PCB 外形样例（60 × 58 mm，未布线）",
+      "source_files": [
+        {
+          "path": "inputs/custom_pcb_demo.step",
+          "sha256": "74cf577d6551e9d04df4b9abb139f3df9a654ca75e1d9ec135cb774709a3bab1",
+          "id": "custom_pcb_demo"
+        }
+      ],
+      "source_center_mm": [
+        0,
+        0,
+        0
+      ],
+      "locked": false,
+      "geometry_quality": "机械空间占位，不是原板；面积不等于可布线",
+      "interface_proposal": null,
+      "pose": {
+        "x_mm": 0,
+        "y_mm": 24.596,
+        "z_mm": 5.4,
+        "yaw_deg": 0
+      },
+      "geometry_contract": "Normalize each source by subtracting source_center_mm, then apply local_to_layout_4x4.",
+      "local_to_layout_4x4": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          24.596
+        ],
+        [
+          0,
+          0,
+          1,
+          5.4
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "aabb_mm": [
+        -30,
+        -4.404,
+        4.8,
+        30,
+        53.596,
+        6
+      ]
+    },
+    {
+      "id": "battery",
+      "title": "定制矩形电池（60 × 52 × 8.0 mm）",
+      "source_files": [
+        {
+          "path": "inputs/custom_pouch_demo.step",
+          "sha256": "ea0ebcfb949fca46476caa251a3d0d3f81c8931c94ed7036f67ecbfbab8d4beb",
+          "id": "custom_pouch_demo"
+        }
+      ],
+      "source_center_mm": [
+        0,
+        0,
+        0
+      ],
+      "locked": false,
+      "geometry_quality": "设计包络；非原厂电池，容量、封边和出线须供应商确认",
+      "interface_proposal": null,
+      "pose": {
+        "x_mm": 0,
+        "y_mm": -33.404,
+        "z_mm": 5.08,
+        "yaw_deg": 0
+      },
+      "geometry_contract": "Normalize each source by subtracting source_center_mm, then apply local_to_layout_4x4.",
+      "local_to_layout_4x4": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          -33.404
+        ],
+        [
+          0,
+          0,
+          1,
+          5.08
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "aabb_mm": [
+        -30,
+        -59.404,
+        1.08,
+        30,
+        -7.404,
+        9.08
+      ]
+    },
+    {
+      "id": "bottom",
+      "title": "底部 USB 组件",
+      "source_files": [
+        {
+          "path": "inputs/usb.step",
+          "sha256": "6dd183795b044adf1668396d24c9c975ec6e084ad877ad20e28b3c107ec81692",
+          "id": "usb"
+        },
+        {
+          "path": "inputs/port.step",
+          "sha256": "10f538d8dec1dd4749fbe5a723c3db442400dabaaed189e8f0f59053719032df",
+          "id": "port"
+        }
+      ],
+      "source_center_mm": [
+        -0.7207756042480469,
+        -68.8703842163086,
+        2.635000228881836
+      ],
+      "locked": false,
+      "geometry_quality": "发布 CAD",
+      "interface_proposal": null,
+      "pose": {
+        "x_mm": -0.8,
+        "y_mm": -66,
+        "z_mm": 9.3,
+        "yaw_deg": 0
+      },
+      "geometry_contract": "Normalize each source by subtracting source_center_mm, then apply local_to_layout_4x4.",
+      "local_to_layout_4x4": [
+        [
+          1,
+          0,
+          0,
+          -0.8
+        ],
+        [
+          0,
+          1,
+          0,
+          -66
+        ],
+        [
+          0,
+          0,
+          1,
+          9.3
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "aabb_mm": [
+        -35.521,
+        -73.57,
+        7.655,
+        33.921,
+        -58.43,
+        10.945
+      ]
+    },
+    {
+      "id": "frontcam",
+      "title": "前摄像头",
+      "source_files": [
+        {
+          "id": "frontcam_rigid_body",
+          "path": "inputs/frontcam-body-source-frame.step",
+          "sha256": "e98e9ad7795d43431369259cf051d4d1b54231c6d9ddae403000567d15e571aa"
+        }
+      ],
+      "source_center_mm": [
+        18.021549224853516,
+        65.08856201171875,
+        5.211739540100098
+      ],
+      "locked": false,
+      "geometry_quality": "发布 CAD",
+      "interface_proposal": {
+        "proposal_only": true,
+        "type": "optical_axis_candidate",
+        "direction": [
+          0,
+          0,
+          1
+        ],
+        "origin_mm": [
+          17.9983,
+          70.8045,
+          13.99989175415
+        ],
+        "target_mm": [
+          17.9983,
+          70.8045,
+          14.19989175415
+        ],
+        "lateral_offset_mm": 0,
+        "axial_deviation_mm": 0,
+        "anchor_basis": "Display stepped bore and camera axially symmetric front lens land",
+        "title": "显示总成前摄窗口",
+        "status": "NOMINAL_DATUM_MATCH"
+      },
+      "pose": {
+        "x_mm": 18.021549224850002,
+        "y_mm": 66.58856201172,
+        "z_mm": 11.91163129425,
+        "yaw_deg": 0
+      },
+      "geometry_contract": "Normalize each source by subtracting source_center_mm, then apply local_to_layout_4x4.",
+      "local_to_layout_4x4": [
+        [
+          1,
+          0,
+          0,
+          18.021549224850002
+        ],
+        [
+          0,
+          1,
+          0,
+          66.58856201172
+        ],
+        [
+          0,
+          0,
+          1,
+          11.91163129425
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "aabb_mm": [
+        14.372,
+        59.123,
+        9.823,
+        21.672,
+        74.055,
+        14
+      ]
+    },
+    {
+      "id": "rearcam",
+      "title": "后摄像头",
+      "source_files": [
+        {
+          "id": "rearcam_rigid_body",
+          "path": "inputs/rearcam-body-source-frame.step",
+          "sha256": "0682e1d3b7a3f2804e6fa6b6d645ad453a3453b105aab1c8af5cc6b969d73948"
+        }
+      ],
+      "source_center_mm": [
+        12.738200187683105,
+        61.53887176513672,
+        -1.8222999572753906
+      ],
+      "locked": false,
+      "geometry_quality": "发布 CAD",
+      "interface_proposal": {
+        "proposal_only": true,
+        "type": "optical_axis_candidate",
+        "direction": [
+          0,
+          0,
+          -1
+        ],
+        "origin_mm": [
+          12.1132,
+          63.0385,
+          2.08
+        ],
+        "target_mm": [
+          12.1132,
+          63.0385,
+          0.95
+        ],
+        "lateral_offset_mm": 0,
+        "axial_deviation_mm": 0,
+        "anchor_basis": "Rear shell stepped hole and rear camera lens rim",
+        "title": "原厂后壳摄像孔",
+        "status": "NOMINAL_DATUM_MATCH"
+      },
+      "pose": {
+        "x_mm": 12.73820018768,
+        "y_mm": 63.03887176514,
+        "z_mm": 5.37770004272,
+        "yaw_deg": 0
+      },
+      "geometry_contract": "Normalize each source by subtracting source_center_mm, then apply local_to_layout_4x4.",
+      "local_to_layout_4x4": [
+        [
+          1,
+          0,
+          0,
+          12.73820018768
+        ],
+        [
+          0,
+          1,
+          0,
+          63.03887176514
+        ],
+        [
+          0,
+          0,
+          1,
+          5.37770004272
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "aabb_mm": [
+        -1.887,
+        57.539,
+        2.08,
+        27.363,
+        68.539,
+        8.675
+      ]
+    },
+    {
+      "id": "als",
+      "title": "环境光 / 接近 · 规格包络",
+      "source_files": [
+        {
+          "path": "inputs/als_chip.step",
+          "sha256": "de40dc20aa1eb99050f998190d20213b321cf869efd2def6667e10aa1df92ece",
+          "id": "als_chip"
+        }
+      ],
+      "source_center_mm": [
+        0,
+        0,
+        0
+      ],
+      "locked": false,
+      "geometry_quality": "规格包络：Vishay VCNL4040 当前规格书，非安装总成",
+      "interface_proposal": {
+        "proposal_only": true,
+        "type": "optical_axis_candidate",
+        "direction": [
+          0,
+          0,
+          1
+        ],
+        "origin_mm": [
+          23.5072,
+          70.6138,
+          12.60989175415
+        ],
+        "target_mm": [
+          23.5072,
+          70.6138,
+          12.83989175415
+        ],
+        "lateral_offset_mm": 0,
+        "axial_deviation_mm": 0,
+        "anchor_basis": "2 mm bore in display front; geometric center of provisional sensor envelope",
+        "title": "显示总成环境光窗",
+        "status": "NOMINAL_DATUM_MATCH"
+      },
+      "pose": {
+        "x_mm": 23.5072,
+        "y_mm": 70.6138,
+        "z_mm": 12.05989174223,
+        "yaw_deg": 90
+      },
+      "geometry_contract": "Normalize each source by subtracting source_center_mm, then apply local_to_layout_4x4.",
+      "local_to_layout_4x4": [
+        [
+          6.123233995736766e-17,
+          -1,
+          0,
+          23.5072
+        ],
+        [
+          1,
+          6.123233995736766e-17,
+          0,
+          70.6138
+        ],
+        [
+          0,
+          0,
+          1,
+          12.05989174223
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "aabb_mm": [
+        22.507,
+        68.614,
+        11.51,
+        24.507,
+        72.614,
+        12.61
+      ]
+    },
+    {
+      "id": "earpiece",
+      "title": "听筒 · 真实零件",
+      "source_files": [
+        {
+          "path": "inputs/earpiece.step",
+          "sha256": "7080fed077048918a9845bc5804dad8a14d84eab9a1a8c2a47913bff66ac3ac1",
+          "id": "earpiece"
+        }
+      ],
+      "source_center_mm": [
+        3.5762786865234375e-06,
+        68.96101379394531,
+        3.693786859512329
+      ],
+      "locked": false,
+      "geometry_quality": "发布 CAD",
+      "interface_proposal": {
+        "proposal_only": true,
+        "type": "acoustic_outlet_candidate",
+        "direction": [
+          0,
+          0,
+          1
+        ],
+        "origin_mm": [
+          0,
+          70.57,
+          12.039891754149998
+        ],
+        "target_mm": [
+          0,
+          70.57,
+          12.83989175415
+        ],
+        "lateral_offset_mm": 0,
+        "axial_deviation_mm": 0,
+        "anchor_basis": "Display slot center and three named acoustic outlet features on earpiece",
+        "title": "显示总成听筒狭槽",
+        "status": "NOMINAL_DATUM_MATCH"
+      },
+      "pose": {
+        "x_mm": 0,
+        "y_mm": 70.57,
+        "z_mm": 10.89019845415,
+        "yaw_deg": 0
+      },
+      "geometry_contract": "Normalize each source by subtracting source_center_mm, then apply local_to_layout_4x4.",
+      "local_to_layout_4x4": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          70.57
+        ],
+        [
+          0,
+          0,
+          1,
+          10.89019845415
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "aabb_mm": [
+        -6,
+        67.57,
+        9.491,
+        6,
+        73.57,
+        12.29
+      ]
+    },
+    {
+      "id": "speaker",
+      "title": "底部扬声器盒 · 原厂 CAD",
+      "source_files": [
+        {
+          "path": "inputs/loudspeaker_housing.step",
+          "sha256": "2250a588adb110d47976f8d7501b35fd8772d88cf550a518a92f4e22718a3771",
+          "id": "loudspeaker_housing"
+        },
+        {
+          "path": "inputs/acoustic_seal.step",
+          "sha256": "94baef38bc23a841ddd3cd88780818578206df1e9082e61c4e34f858c4f3ae96",
+          "id": "acoustic_seal"
+        },
+        {
+          "path": "inputs/acoustic_grille.step",
+          "sha256": "36529c0f3262bfb3ab4733f7509e8509612d8f9f5cc20464444bda431d0b3260",
+          "id": "acoustic_grille"
+        }
+      ],
+      "source_center_mm": [
+        -0.25,
+        -69.18897247314453,
+        2.080000162124634
+      ],
+      "locked": false,
+      "geometry_quality": "Purism 发布 CAD：扬声器盒体 + 密封件 + 网罩",
+      "interface_proposal": {
+        "proposal_only": true,
+        "type": "acoustic_outlet_candidate",
+        "direction": [
+          0,
+          -1,
+          0
+        ],
+        "origin_mm": [
+          -13.850000381469727,
+          -74.20881958007813,
+          7.1624657154083256
+        ],
+        "anchor_basis": "center of grille on upstream CAD, transformed with speaker enclosure",
+        "status": "LOCATED_ON_GRILLE; UNVERIFIED_OUTER_OPENING_AND_ACOUSTICS"
+      },
+      "pose": {
+        "x_mm": 0,
+        "y_mm": -67.2,
+        "z_mm": 6.9,
+        "yaw_deg": 0
+      },
+      "geometry_contract": "Normalize each source by subtracting source_center_mm, then apply local_to_layout_4x4.",
+      "local_to_layout_4x4": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          -67.2
+        ],
+        [
+          0,
+          0,
+          1,
+          6.9
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "aabb_mm": [
+        -34.499,
+        -74.688,
+        3.28,
+        34.499,
+        -59.712,
+        10.52
+      ]
+    },
+    {
+      "id": "sim",
+      "title": "Nano SIM / microSD 卡槽",
+      "source_files": [
+        {
+          "path": "inputs/sim_tray.step",
+          "sha256": "62acae0ec47790fcdc3e8a0b15e2b33d5a84136c343ffd4e771f588b2963fec9",
+          "id": "sim_tray"
+        }
+      ],
+      "source_center_mm": [
+        -18.537612915039062,
+        7.607334613800049,
+        3.1349997520446777
+      ],
+      "locked": false,
+      "geometry_quality": "发布 CAD 派生保守包络，源 B-Rep 未通过校验",
+      "interface_proposal": {
+        "proposal_only": true,
+        "type": "card_extraction_reserve",
+        "direction": [
+          -1,
+          0,
+          0
+        ],
+        "swept_AABB_mm": [
+          -65.4713670425415,
+          5.517482757568359,
+          6.665000081062317,
+          -9.433544319152833,
+          24.48251724243164,
+          8.834999918937683
+        ],
+        "status": "CHECKED_AGAINST_SELECTED_MODULE_AABBS; UNVERIFIED_HOUSING_OPENING"
+      },
+      "pose": {
+        "x_mm": -22.943,
+        "y_mm": 15,
+        "z_mm": 7.75,
+        "yaw_deg": 0
+      },
+      "geometry_contract": "Normalize each source by subtracting source_center_mm, then apply local_to_layout_4x4.",
+      "local_to_layout_4x4": [
+        [
+          1,
+          0,
+          0,
+          -22.943
+        ],
+        [
+          0,
+          1,
+          0,
+          15
+        ],
+        [
+          0,
+          0,
+          1,
+          7.75
+        ],
+        [
+          0,
+          0,
+          0,
+          1
+        ]
+      ],
+      "aabb_mm": [
+        -36.452,
+        5.517,
+        6.665,
+        -9.434,
+        24.483,
+        8.835
+      ]
+    }
+  ],
+  "checks": {
+    "status": "PASS_PRELIMINARY",
+    "pair_clearances": [
+      {
+        "a": "screen",
+        "b": "main",
+        "distance_mm": 4.742,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "screen",
+        "b": "battery",
+        "distance_mm": 1.662,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "screen",
+        "b": "bottom",
+        "distance_mm": null,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": true,
+        "raw_ok": true
+      },
+      {
+        "a": "screen",
+        "b": "frontcam",
+        "distance_mm": null,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": true,
+        "raw_ok": true
+      },
+      {
+        "a": "screen",
+        "b": "rearcam",
+        "distance_mm": 2.067,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "screen",
+        "b": "als",
+        "distance_mm": null,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": true,
+        "raw_ok": true
+      },
+      {
+        "a": "screen",
+        "b": "earpiece",
+        "distance_mm": null,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": true,
+        "raw_ok": true
+      },
+      {
+        "a": "screen",
+        "b": "speaker",
+        "distance_mm": 0.222,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "screen",
+        "b": "sim",
+        "distance_mm": 1.907,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "main",
+        "b": "battery",
+        "distance_mm": 3,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "main",
+        "b": "bottom",
+        "distance_mm": 54.051,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "main",
+        "b": "frontcam",
+        "distance_mm": 6.72,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "main",
+        "b": "rearcam",
+        "distance_mm": 3.943,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "main",
+        "b": "als",
+        "distance_mm": 15.997,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "main",
+        "b": "earpiece",
+        "distance_mm": 14.403,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "main",
+        "b": "speaker",
+        "distance_mm": 55.308,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "main",
+        "b": "sim",
+        "distance_mm": 0.665,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "battery",
+        "b": "bottom",
+        "distance_mm": 0.925,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "battery",
+        "b": "frontcam",
+        "distance_mm": 66.531,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "battery",
+        "b": "rearcam",
+        "distance_mm": 64.943,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "battery",
+        "b": "als",
+        "distance_mm": 76.057,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "battery",
+        "b": "earpiece",
+        "distance_mm": 74.975,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "battery",
+        "b": "speaker",
+        "distance_mm": 0.308,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "battery",
+        "b": "sim",
+        "distance_mm": 12.921,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "bottom",
+        "b": "frontcam",
+        "distance_mm": 117.552,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "bottom",
+        "b": "rearcam",
+        "distance_mm": 115.968,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "bottom",
+        "b": "als",
+        "distance_mm": 127.045,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "bottom",
+        "b": "earpiece",
+        "distance_mm": 126,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "bottom",
+        "b": "speaker",
+        "distance_mm": null,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": true,
+        "raw_ok": true
+      },
+      {
+        "a": "bottom",
+        "b": "sim",
+        "distance_mm": 63.947,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "frontcam",
+        "b": "rearcam",
+        "distance_mm": 1.148,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "frontcam",
+        "b": "als",
+        "distance_mm": 0.836,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "frontcam",
+        "b": "earpiece",
+        "distance_mm": 8.372,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "frontcam",
+        "b": "speaker",
+        "distance_mm": 118.835,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "frontcam",
+        "b": "sim",
+        "distance_mm": 42.043,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "rearcam",
+        "b": "als",
+        "distance_mm": 2.835,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "rearcam",
+        "b": "earpiece",
+        "distance_mm": 0.815,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "rearcam",
+        "b": "speaker",
+        "distance_mm": 117.251,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "rearcam",
+        "b": "sim",
+        "distance_mm": 33.907,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "als",
+        "b": "earpiece",
+        "distance_mm": 16.507,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "als",
+        "b": "speaker",
+        "distance_mm": 128.33,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "als",
+        "b": "sim",
+        "distance_mm": 54.543,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "earpiece",
+        "b": "speaker",
+        "distance_mm": 127.282,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "earpiece",
+        "b": "sim",
+        "distance_mm": 43.229,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      },
+      {
+        "a": "speaker",
+        "b": "sim",
+        "distance_mm": 65.23,
+        "threshold_mm": 0.18,
+        "requires_exact_CAD": false,
+        "raw_ok": true
+      }
+    ],
+    "unverified": [
+      "B-Rep enclosure mating, real plug orientation and dimensions",
+      "full PCB components, cables, installation trajectories",
+      "calibrated camera/ALS optical axes and physical aperture, loudspeaker duct, SIM latch and final ID slot",
+      "thermal/RF/structural performance"
+    ]
+  }
+}

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phone Stackup Workbench · 手机内部空间堆叠设计工具</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <div class="brand-title">Phone Stackup Workbench</div>
+          <div class="brand-sub" id="scene-subtitle">通用组合长方体 + 约束求解 + 剩余空间填充</div>
+        </div>
+      </div>
+
+      <div class="toolbar-group">
+        <button class="btn" id="btn-undo" title="撤销 (Ctrl+Z)">撤销</button>
+        <button class="btn" id="btn-redo" title="重做 (Ctrl+Y)">重做</button>
+      </div>
+
+      <div class="toolbar-group">
+        <button class="btn btn-toggle active" id="btn-drag-mode" title="切换拖动时是否阻止穿模并沿边界滑动">
+          拖动: 阻挡吸附
+        </button>
+        <button class="btn btn-primary" id="btn-solve" title="自动求解修复碰撞与约束">
+          一键求解修复
+        </button>
+        <button class="btn" id="btn-recompute-fill" title="重新计算所有自动填充模块">
+          重算自动填充
+        </button>
+      </div>
+
+      <div class="toolbar-group">
+        <div class="segmented" id="view-switch">
+          <button class="seg-btn active" data-view="top">俯视 XY</button>
+          <button class="seg-btn" data-view="iso">3D 透视</button>
+          <button class="seg-btn" data-view="side">侧视 YZ</button>
+          <button class="seg-btn" data-view="front">前视 XZ</button>
+        </div>
+      </div>
+
+      <div class="toolbar-group">
+        <select class="select-sm" id="render-mode" title="显示模式">
+          <option value="overlay">组合盒 + CAD</option>
+          <option value="boxes">仅组合长方体</option>
+          <option value="cad">仅 CAD 模型</option>
+        </select>
+        <button class="btn btn-toggle active" id="btn-toggle-cover">后壳</button>
+      </div>
+
+      <div class="toolbar-group">
+        <button class="btn" id="btn-export">导出 JSON</button>
+        <button class="btn" id="btn-import">导入</button>
+        <input type="file" id="file-import" accept=".json,application/json" hidden />
+        <button class="btn btn-danger-ghost" id="btn-reset">重置示例</button>
+      </div>
+    </header>
+
+    <main class="workbench">
+      <aside class="sidebar sidebar-left">
+        <section class="panel">
+          <div class="panel-header">
+            <span>模组模板库 (点击添加)</span>
+            <button class="btn btn-xs btn-accent" id="btn-add-custom">+ 自定义组合体</button>
+          </div>
+          <div class="template-grid" id="template-list"></div>
+        </section>
+
+        <section class="panel panel-grow">
+          <div class="panel-header">
+            <span>场景实例 (<span id="instance-count">0</span>)</span>
+            <span class="hint-pill">点击选中</span>
+          </div>
+          <div class="instance-list" id="instance-list"></div>
+        </section>
+      </aside>
+
+      <section class="viewport-wrap">
+        <div id="viewport"></div>
+
+        <div class="hud-top">
+          <div class="kpi-card" id="kpi-status">
+            <span class="kpi-label">约束状态</span>
+            <span class="kpi-value" id="kpi-violations">0 冲突</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">自动填充区</span>
+            <span class="kpi-value" id="kpi-fill">-</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">空间利用率</span>
+            <span class="kpi-value" id="kpi-utilization">-</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">全局最小净距</span>
+            <span class="kpi-value" id="kpi-mingap">0.18 mm</span>
+          </div>
+        </div>
+
+        <div id="overlay-labels" class="overlay-labels"></div>
+
+        <div class="hud-toast" id="hud-toast" hidden></div>
+
+        <div class="hud-bottom">
+          <span>左键拖拽模组移动 XY · <b>Shift + 左键</b> 沿 Z 轴上下堆叠 · 右键或空白处旋转/平移 · 滚轮缩放 · <b>R</b> 旋转 90°</span>
+        </div>
+      </section>
+
+      <aside class="sidebar sidebar-right">
+        <section class="panel" id="inspector-panel">
+          <div class="panel-header">
+            <span>选中模组属性</span>
+            <span class="badge" id="selected-badge">未选中</span>
+          </div>
+          <div id="inspector-body" class="panel-body"></div>
+        </section>
+
+        <section class="panel" id="constraints-panel">
+          <div class="panel-header">
+            <span>空间约束规则 (<span id="constraint-count">0</span>)</span>
+            <button class="btn btn-xs btn-accent" id="btn-toggle-add-rule">+ 新增约束</button>
+          </div>
+          <div id="add-rule-form" class="add-rule-form" hidden></div>
+          <div id="constraints-list" class="constraints-list"></div>
+        </section>
+
+        <section class="panel panel-grow" id="violations-panel">
+          <div class="panel-header">
+            <span>实时检查与冲突诊断</span>
+            <span class="badge" id="violation-badge">正常</span>
+          </div>
+          <div id="violations-list" class="violations-list"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="assets/vendor/three.min.js"></script>
+  <script src="assets/data/assets.js"></script>
+  <script src="assets/data/rear-field.js"></script>
+  <script type="module" src="src/ui/app.js"></script>
+</body>
+</html>
