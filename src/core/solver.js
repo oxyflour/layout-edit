@@ -1,6 +1,7 @@
-import { evaluateScene, getAnchorCoord } from './constraints.js';
+import { evaluateScene, getAnchorCoord, getTargetWorldBox } from './constraints.js';
 import { recomputeAllFillModules } from './free-space.js';
 import {
+  aabbGap3D,
   boxInsidePolygonXY,
   datumWorldPoint,
   getModuleBounds,
@@ -35,6 +36,7 @@ function applyDelta(modA, modB, dx, dy, dz) {
 }
 
 function clampModuleToEnvelope(mod, scene, decodedRearField) {
+  const enforceEnv = scene.settings?.enforceEnvelopeOnRigid !== false;
   const fitPoly = scene.envelope?.fitOutlineXY || scene.envelope?.outlineXY || [];
   const zRange = scene.envelope?.zRange || [0, 15];
   const rearClear = scene.settings?.rearClearanceMm ?? 0.11;
@@ -55,7 +57,7 @@ function clampModuleToEnvelope(mod, scene, decodedRearField) {
     mod.pose.z += zRange[0] - minZ + 0.01;
   }
 
-  if (decodedRearField) {
+  if (enforceEnv && decodedRearField) {
     const gap = decodedRearField.moduleRearClearance(mod);
     if (gap < rearClear) {
       mod.pose.z += rearClear - gap + 0.01;
@@ -63,7 +65,7 @@ function clampModuleToEnvelope(mod, scene, decodedRearField) {
   }
 
   // 2. XY polygon containment: pull toward origin (0, 0) if any box exits fitPoly
-  if (fitPoly.length >= 3) {
+  if (enforceEnv && fitPoly.length >= 3) {
     const checkInside = () => getWorldBoxes(mod).every((b) => boxInsidePolygonXY(b, fitPoly));
     if (!checkInside()) {
       const origX = mod.pose.x;
@@ -105,7 +107,9 @@ function projectPass(working, decodedRearField, iterations) {
         if (!mod || !mod.visible || mod.locked || mod.kind === 'fill') continue;
         const b = getModuleBounds(mod);
         const offset = rule.offsetMm ?? 0.2;
-        if (rule.mode === 'rear_cover') {
+        if (rule.mode === 'fixed_z' && Number.isFinite(rule.baselineMinZ)) {
+          mod.pose.z += (rule.baselineMinZ - b.min[2]) * damping;
+        } else if (rule.mode === 'rear_cover') {
           const floorZ = decodedRearField
             ? decodedRearField.sampleFloorZ(mod.pose.x, mod.pose.y)
             : working.envelope?.zRange?.[0] ?? 0;
@@ -135,6 +139,66 @@ function projectPass(working, decodedRearField, iterations) {
         const d = [0, 0, 0];
         d[ax] = diff * damping;
         applyDelta(modA, modB, d[0], d[1], d[2]);
+      } else if (
+        rule.type === 'coaxial_align' ||
+        rule.type === 'optical_align' ||
+        rule.type === 'aperture_align' ||
+        rule.type === 'mechanical_linkage'
+      ) {
+        const modA = byId.get(rule.a ?? rule.source);
+        const modB = byId.get(rule.b ?? rule.target);
+        if (!modA || !modB || !modA.visible || !modB.visible) continue;
+        const boxA = getTargetWorldBox(modA, rule.sourcePart);
+        const boxB = getTargetWorldBox(modB, rule.targetPart);
+        const cA = [(boxA.min[0] + boxA.max[0]) * 0.5, (boxA.min[1] + boxA.max[1]) * 0.5, (boxA.min[2] + boxA.max[2]) * 0.5];
+        const cB = [(boxB.min[0] + boxB.max[0]) * 0.5, (boxB.min[1] + boxB.max[1]) * 0.5, (boxB.min[2] + boxB.max[2]) * 0.5];
+        const bd = rule.baselineCenterDelta || [0, 0, 0];
+        const errX = cB[0] + bd[0] - cA[0];
+        const errY = cB[1] + bd[1] - cA[1];
+        const errZ = cB[2] + bd[2] - cA[2];
+        const tol = rule.params?.xyTolMm ?? rule.params?.zTolMm ?? 0.5;
+        if (Math.hypot(errX, errY, errZ) > tol) {
+          applyDelta(modA, modB, errX * damping, errY * damping, errZ * damping);
+        }
+      } else if (
+        rule.type === 'board_mating' ||
+        rule.type === 'acoustic_stack' ||
+        rule.type === 'thermal_stack' ||
+        rule.type === 'structural_mate' ||
+        rule.type === 'co_molded_envelope' ||
+        rule.type === 'envelope_rear' ||
+        rule.type === 'stack_height'
+      ) {
+        const modA = byId.get(rule.a ?? rule.source);
+        const modB = byId.get(rule.b ?? rule.target);
+        if (!modA || !modB || !modA.visible || !modB.visible) continue;
+        const res =
+          rule.sourcePart || rule.targetPart
+            ? aabbGap3D(getTargetWorldBox(modA, rule.sourcePart), getTargetWorldBox(modB, rule.targetPart))
+            : moduleGap3D(modA, modB);
+        const maxGap = rule.maxMateGapMm ?? 0.5;
+        if (res.gap > maxGap) {
+          const pull = (res.gap - maxGap + 0.02) * damping;
+          const vx = res.pB[0] - res.pA[0];
+          const vy = res.pB[1] - res.pA[1];
+          const vz = res.pB[2] - res.pA[2];
+          const len = Math.hypot(vx, vy, vz);
+          if (len > 1e-5) {
+            applyDelta(modA, modB, (vx / len) * pull, (vy / len) * pull, (vz / len) * pull);
+          }
+        }
+      } else if (rule.type === 'fill_remaining') {
+        const modA = byId.get(rule.a ?? rule.source);
+        const bay = rule.params?.bayBoundsWorkbenchMm;
+        if (modA && modA.visible && !modA.locked && modA.kind !== 'fill' && bay) {
+          const b = getModuleBounds(modA);
+          if (b.min[0] < bay.xRange[0]) modA.pose.x += (bay.xRange[0] - b.min[0]) * damping;
+          if (b.max[0] > bay.xRange[1]) modA.pose.x -= (b.max[0] - bay.xRange[1]) * damping;
+          if (b.min[1] < bay.yRange[0]) modA.pose.y += (bay.yRange[0] - b.min[1]) * damping;
+          if (b.max[1] > bay.yRange[1]) modA.pose.y -= (b.max[1] - bay.yRange[1]) * damping;
+          if (b.min[2] < bay.zRange[0]) modA.pose.z += (bay.zRange[0] - b.min[2]) * damping;
+          if (b.max[2] > bay.zRange[1]) modA.pose.z -= (b.max[2] - bay.zRange[1]) * damping;
+        }
       }
     }
 
@@ -172,8 +236,8 @@ function projectPass(working, decodedRearField, iterations) {
     for (const rule of working.constraints || []) {
       if (!rule.enabled) continue;
       if (rule.type !== 'min_gap' && rule.type !== 'max_gap' && rule.type !== 'range_gap') continue;
-      const a = byId.get(rule.a);
-      const b = byId.get(rule.b);
+      const a = byId.get(rule.a ?? rule.source);
+      const b = byId.get(rule.b ?? rule.target);
       if (!a || !b || !a.visible || !b.visible) continue;
       if (a.kind === 'fill' || b.kind === 'fill') continue;
 
@@ -189,7 +253,10 @@ function projectPass(working, decodedRearField, iterations) {
         pB = datumWorldPoint(b, rule.datumB || 'origin');
         gap = Math.hypot(pA[0] - pB[0], pA[1] - pB[1], pA[2] - pB[2]);
       } else {
-        const res = moduleGap3D(a, b);
+        const res =
+          rule.sourcePart || rule.targetPart
+            ? aabbGap3D(getTargetWorldBox(a, rule.sourcePart), getTargetWorldBox(b, rule.targetPart))
+            : moduleGap3D(a, b);
         gap = res.gap;
         pA = res.pA;
         pB = res.pB;
@@ -197,8 +264,14 @@ function projectPass(working, decodedRearField, iterations) {
         mtvSign = res.mtvSign;
       }
 
-      const minMm = rule.type === 'min_gap' || rule.type === 'range_gap' ? rule.minMm : null;
-      const maxMm = rule.type === 'max_gap' || rule.type === 'range_gap' ? rule.maxMm : null;
+      const minMm =
+        rule.type === 'min_gap' || rule.type === 'range_gap'
+          ? (rule.minMm ?? rule.params?.minGapMm ?? null)
+          : null;
+      const maxMm =
+        rule.type === 'max_gap' || rule.type === 'range_gap'
+          ? (rule.maxMm ?? rule.params?.maxGapMm ?? null)
+          : null;
 
       if (minMm !== null && gap < minMm) {
         const need = (minMm - gap + 0.02) * damping;

@@ -15,12 +15,15 @@ export function createModule({
   datums = { origin: [0, 0, 0] },
   hasCadMesh = false,
   boxesEdited = false,
+  category = null,
+  partLocalBoxes = null,
 } = {}) {
   return {
     id,
     templateId,
     title,
     color,
+    category,
     kind, // 'rigid' | 'elastic' | 'fill'
     pose: {
       x: pose.x ?? 0,
@@ -45,17 +48,36 @@ export function createModule({
     fillMetrics: null,
     datums: JSON.parse(JSON.stringify(datums || { origin: [0, 0, 0] })),
     hasCadMesh: Boolean(hasCadMesh),
+    partLocalBoxes: partLocalBoxes ? JSON.parse(JSON.stringify(partLocalBoxes)) : null,
   };
 }
 
 export function createConstraint(opts = {}) {
   const id = opts.id || `rule-${Math.random().toString(36).slice(2, 8)}`;
+  const extra = {};
+  for (const k of [
+    'group',
+    'sourcePart',
+    'targetPart',
+    'params',
+    'baselineCenterDelta',
+    'maxMateGapMm',
+    'measuredStepGapMm',
+    'measuredOverlapMm',
+  ]) {
+    if (opts[k] !== undefined) {
+      extra[k] = typeof opts[k] === 'object' && opts[k] !== null
+        ? JSON.parse(JSON.stringify(opts[k]))
+        : opts[k];
+    }
+  }
   const base = {
     id,
     type: opts.type || 'min_gap',
     enabled: opts.enabled !== false,
     hard: opts.hard !== false,
     note: opts.note || '',
+    ...extra,
   };
 
   switch (base.type) {
@@ -64,14 +86,14 @@ export function createConstraint(opts = {}) {
         ...base,
         a: opts.a,
         b: opts.b,
-        minMm: Number(opts.minMm ?? 0.5),
+        minMm: Number(opts.minMm ?? opts.params?.minGapMm ?? 0.5),
       };
     case 'max_gap':
       return {
         ...base,
         a: opts.a,
         b: opts.b,
-        maxMm: Number(opts.maxMm ?? 10),
+        maxMm: Number(opts.maxMm ?? opts.params?.maxGapMm ?? 10),
         metric: opts.metric || 'box_gap',
         datumA: opts.datumA || 'origin',
         datumB: opts.datumB || 'origin',
@@ -81,8 +103,8 @@ export function createConstraint(opts = {}) {
         ...base,
         a: opts.a,
         b: opts.b,
-        minMm: Number(opts.minMm ?? 0.5),
-        maxMm: Number(opts.maxMm ?? 10),
+        minMm: Number(opts.minMm ?? opts.params?.minGapMm ?? 0.5),
+        maxMm: Number(opts.maxMm ?? opts.params?.maxGapMm ?? 10),
         metric: opts.metric || 'box_gap',
         datumA: opts.datumA || 'origin',
         datumB: opts.datumB || 'origin',
@@ -100,12 +122,17 @@ export function createConstraint(opts = {}) {
       return {
         ...base,
         target: opts.target,
-        mode: opts.mode || 'rear_cover',
-        refModule: opts.refModule || null,
+        a: opts.a ?? opts.target,
+        b: opts.b ?? opts.refModule,
+        mode:
+          opts.mode ||
+          (opts.params?.zStepRangeMm || opts.params?.pcbZStepMm ? 'fixed_z' : 'rear_cover'),
+        refModule: opts.refModule || opts.b || null,
         offsetMm: Number(opts.offsetMm ?? 0.2),
+        baselineMinZ: opts.baselineMinZ,
       };
     default:
-      return { ...base, ...opts };
+      return { ...opts, ...base };
   }
 }
 
@@ -163,8 +190,9 @@ export function cloneScene(scene) {
         : null,
       fillMetrics: m.fillMetrics ? { ...m.fillMetrics } : null,
       datums: JSON.parse(JSON.stringify(m.datums || { origin: [0, 0, 0] })),
+      partLocalBoxes: m.partLocalBoxes ? JSON.parse(JSON.stringify(m.partLocalBoxes)) : null,
     })),
-    constraints: scene.constraints.map((c) => ({ ...c })),
+    constraints: scene.constraints.map((c) => JSON.parse(JSON.stringify(c))),
     settings: {
       ...scene.settings,
       exemptPairs: (scene.settings?.exemptPairs || []).map((p) => [...p]),
@@ -186,6 +214,7 @@ export function serializeScene(scene) {
         templateId: m.templateId,
         title: m.title,
         color: m.color,
+        category: m.category ?? null,
         kind: m.kind,
         pose: m.pose,
         locked: m.locked,
@@ -198,6 +227,7 @@ export function serializeScene(scene) {
         datums: m.datums,
         hasCadMesh: m.hasCadMesh,
         boxesEdited: Boolean(m.boxesEdited),
+        partLocalBoxes: m.partLocalBoxes ?? null,
       })),
       constraints: scene.constraints,
     },

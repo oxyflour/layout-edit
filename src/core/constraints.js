@@ -1,11 +1,13 @@
 import {
   EPS,
+  aabbGap3D,
   boxInsidePolygonXY,
   datumWorldPoint,
   getModuleBodyVolume,
   getModuleBounds,
   getWorldBoxes,
   moduleGap3D,
+  transformLocalBox,
 } from './geometry.js';
 import { recomputeAllFillModules } from './free-space.js';
 import { isPairExempt } from './model.js';
@@ -35,9 +37,37 @@ export function getAnchorCoord(mod, axisIdx, anchor = 'center') {
 }
 
 /**
+ * Resolve world AABB for either a specific sub-part (`partLocalBoxes[partName]`) or the whole module.
+ */
+export function getTargetWorldBox(mod, partName = null) {
+  if (partName && mod?.partLocalBoxes?.[partName]) {
+    return transformLocalBox(mod.partLocalBoxes[partName], mod.pose);
+  }
+  const b = getModuleBounds(mod);
+  return { id: mod.id, role: 'body', min: b.min, max: b.max };
+}
+
+function boxCenter(b) {
+  return [
+    (b.min[0] + b.max[0]) * 0.5,
+    (b.min[1] + b.max[1]) * 0.5,
+    (b.min[2] + b.max[2]) * 0.5,
+  ];
+}
+
+function measureRuleGap(modA, modB, rule) {
+  if (rule.sourcePart || rule.targetPart) {
+    const boxA = getTargetWorldBox(modA, rule.sourcePart);
+    const boxB = getTargetWorldBox(modB, rule.targetPart);
+    return aabbGap3D(boxA, boxB);
+  }
+  return moduleGap3D(modA, modB);
+}
+
+/**
  * Evaluate a single user constraint between module(s) in `byId`.
  */
-export function evaluateConstraint(rule, scene, byId, decodedRearField) {
+export function evaluateConstraint(rule, scene, byId, decodedRearField, context = null) {
   const base = {
     id: rule.id,
     type: rule.type,
@@ -53,9 +83,26 @@ export function evaluateConstraint(rule, scene, byId, decodedRearField) {
     return { ...base, disabled: true, targetText: '已禁用' };
   }
 
+  const idA = rule.a ?? rule.source;
+  const idB = rule.b ?? rule.target;
+
+  if (rule.type === 'global_non_overlap') {
+    const minMm = rule.params?.minGapMm ?? scene.settings?.globalMinGapMm ?? 0.18;
+    const count = context?.collisionCount ?? 0;
+    const satisfied = count === 0;
+    return {
+      ...base,
+      satisfied,
+      actualMm: count,
+      targetText: `所有非豁免件净距 >= ${minMm.toFixed(2)} mm`,
+      message: satisfied ? '' : `存在 ${count} 处干涉或净距不足 (< ${minMm.toFixed(2)} mm)`,
+      points: null,
+    };
+  }
+
   if (rule.type === 'min_gap' || rule.type === 'max_gap' || rule.type === 'range_gap') {
-    const modA = byId.get(rule.a);
-    const modB = byId.get(rule.b);
+    const modA = byId.get(idA);
+    const modB = byId.get(idB);
     if (!modA || !modB || !modA.visible || !modB.visible) {
       return { ...base, satisfied: true, targetText: '对象隐藏或不存在' };
     }
@@ -70,27 +117,30 @@ export function evaluateConstraint(rule, scene, byId, decodedRearField) {
       pB = datumWorldPoint(modB, rule.datumB || 'origin');
       actualMm = Math.hypot(pA[0] - pB[0], pA[1] - pB[1], pA[2] - pB[2]);
     } else {
-      const gapRes = moduleGap3D(modA, modB);
+      const gapRes = measureRuleGap(modA, modB, rule);
       actualMm = gapRes.gap;
       pA = gapRes.pA;
       pB = gapRes.pB;
     }
 
+    const minMm = rule.minMm ?? rule.params?.minGapMm ?? 0;
+    const maxMm = rule.maxMm ?? rule.params?.maxGapMm ?? 10;
+
     let satisfied = true;
     let targetText = '';
     if (rule.type === 'min_gap') {
-      satisfied = actualMm >= rule.minMm - 1e-3;
-      targetText = `>= ${rule.minMm.toFixed(2)} mm`;
-      if (!satisfied) base.message = `${rule.a} 与 ${rule.b} 间距 ${actualMm.toFixed(2)} < ${rule.minMm} mm`;
+      satisfied = actualMm >= minMm - 1e-3;
+      targetText = `>= ${minMm.toFixed(2)} mm`;
+      if (!satisfied) base.message = `${idA} 与 ${idB} 间距 ${actualMm.toFixed(2)} < ${minMm} mm`;
     } else if (rule.type === 'max_gap') {
-      satisfied = actualMm <= rule.maxMm + 1e-3;
-      targetText = `<= ${rule.maxMm.toFixed(2)} mm`;
-      if (!satisfied) base.message = `${rule.a} 与 ${rule.b} 距离 ${actualMm.toFixed(2)} > ${rule.maxMm} mm`;
+      satisfied = actualMm <= maxMm + 1e-3;
+      targetText = `<= ${maxMm.toFixed(2)} mm`;
+      if (!satisfied) base.message = `${idA} 与 ${idB} 距离 ${actualMm.toFixed(2)} > ${maxMm} mm`;
     } else {
-      satisfied = actualMm >= rule.minMm - 1e-3 && actualMm <= rule.maxMm + 1e-3;
-      targetText = `${rule.minMm.toFixed(2)} ~ ${rule.maxMm.toFixed(2)} mm`;
+      satisfied = actualMm >= minMm - 1e-3 && actualMm <= maxMm + 1e-3;
+      targetText = `${minMm.toFixed(2)} ~ ${maxMm.toFixed(2)} mm`;
       if (!satisfied) {
-        base.message = `${rule.a} 与 ${rule.b} 间距 ${actualMm.toFixed(2)} 超出 [${rule.minMm}, ${rule.maxMm}] mm`;
+        base.message = `${idA} 与 ${idB} 间距 ${actualMm.toFixed(2)} 超出 [${minMm}, ${maxMm}] mm`;
       }
     }
 
@@ -100,6 +150,138 @@ export function evaluateConstraint(rule, scene, byId, decodedRearField) {
       actualMm,
       targetText,
       points: [pA, pB],
+    };
+  }
+
+  if (
+    rule.type === 'coaxial_align' ||
+    rule.type === 'optical_align' ||
+    rule.type === 'aperture_align' ||
+    rule.type === 'mechanical_linkage'
+  ) {
+    const modA = byId.get(idA);
+    const modB = byId.get(idB);
+    if (!modA || !modB || !modA.visible || !modB.visible) {
+      return { ...base, satisfied: true, targetText: '对象隐藏或不存在' };
+    }
+    const boxA = getTargetWorldBox(modA, rule.sourcePart);
+    const boxB = getTargetWorldBox(modB, rule.targetPart);
+    const cA = boxCenter(boxA);
+    const cB = boxCenter(boxB);
+    const baseDelta = rule.baselineCenterDelta || [0, 0, 0];
+    const dx = cA[0] - cB[0] - baseDelta[0];
+    const dy = cA[1] - cB[1] - baseDelta[1];
+    const dz = cA[2] - cB[2] - baseDelta[2];
+    const tol = rule.params?.xyTolMm ?? rule.params?.zTolMm ?? 0.5;
+    const drift = Math.hypot(dx, dy, dz);
+    const satisfied = drift <= tol + 1e-3;
+    return {
+      ...base,
+      satisfied,
+      actualMm: drift,
+      targetText: `对位漂移 <= ${tol.toFixed(2)} mm`,
+      message: satisfied ? '' : `${rule.id}: ${idA} 与 ${idB} 基准偏离 ${drift.toFixed(2)} > ${tol} mm`,
+      points: [cA, cB],
+    };
+  }
+
+  if (
+    rule.type === 'board_mating' ||
+    rule.type === 'acoustic_stack' ||
+    rule.type === 'thermal_stack' ||
+    rule.type === 'structural_mate' ||
+    rule.type === 'co_molded_envelope' ||
+    rule.type === 'envelope_rear' ||
+    rule.type === 'stack_height' ||
+    rule.type === 'fpc_corridor'
+  ) {
+    const modA = byId.get(idA);
+    const modB = byId.get(idB);
+    if (!modA || !modB || !modA.visible || !modB.visible) {
+      return { ...base, satisfied: true, targetText: '对象隐藏或不存在' };
+    }
+    const gapRes = measureRuleGap(modA, modB, rule);
+    const maxGap = rule.maxMateGapMm ?? (rule.type === 'fpc_corridor' ? 80 : 0.5);
+    const satisfied = gapRes.gap <= maxGap + 1e-3;
+    return {
+      ...base,
+      satisfied,
+      actualMm: gapRes.gap,
+      targetText: `配合间距 <= ${maxGap.toFixed(2)} mm`,
+      message: satisfied ? '' : `${rule.id}: ${idA} 与 ${idB} 脱离配合 (${gapRes.gap.toFixed(2)} > ${maxGap} mm)`,
+      points: [gapRes.pA, gapRes.pB],
+    };
+  }
+
+  if (rule.type === 'fill_remaining') {
+    const modA = byId.get(idA);
+    const modB = byId.get(idB);
+    if (!modA || !modA.visible) {
+      return { ...base, satisfied: true, targetText: '对象隐藏或不存在' };
+    }
+    if (modA.kind === 'fill') {
+      const ok = modA.fillMetrics?.feasible !== false;
+      return {
+        ...base,
+        satisfied: ok,
+        actualMm: modA.fillMetrics?.areaMm2 ?? 0,
+        targetText: '自动填充可行',
+        message: ok ? '' : `${idA} 电池仓无可用剩余空间`,
+        points: null,
+      };
+    }
+    const bay = rule.params?.bayBoundsWorkbenchMm;
+    if (bay) {
+      const b = getModuleBounds(modA);
+      const tol = 0.5;
+      const out =
+        Math.max(
+          0,
+          bay.xRange[0] - tol - b.min[0],
+          b.max[0] - (bay.xRange[1] + tol),
+          bay.yRange[0] - tol - b.min[1],
+          b.max[1] - (bay.yRange[1] + tol),
+          bay.zRange[0] - tol - b.min[2],
+          b.max[2] - (bay.zRange[1] + tol)
+        );
+      const satisfied = out <= 1e-3;
+      return {
+        ...base,
+        satisfied,
+        actualMm: out,
+        targetText: '电池包在允许仓位内',
+        message: satisfied ? '' : `${idA} 超出电池仓可用空间 (${out.toFixed(2)} mm)`,
+        points: modB ? [boxCenter(b), boxCenter(getModuleBounds(modB))] : null,
+      };
+    }
+    return base;
+  }
+
+  if (rule.type === 'rf_keepout') {
+    const modA = byId.get(idA);
+    const modB = byId.get(idB);
+    if (!modA || !modB || !modA.visible || !modB.visible) {
+      return { ...base, satisfied: true, targetText: '对象隐藏或不存在' };
+    }
+    const shields = byId.get('main_pcb_shields');
+    const bat = byId.get('battery_pack');
+    const gapRes = measureRuleGap(modA, modB, rule);
+    const targetBox = getTargetWorldBox(modB, rule.targetPart);
+    let minKeepoutGap = Infinity;
+    for (const blocker of [shields, bat]) {
+      if (!blocker || !blocker.visible) continue;
+      for (const wb of getWorldBoxes(blocker)) {
+        minKeepoutGap = Math.min(minKeepoutGap, aabbGap3D(wb, targetBox).gap);
+      }
+    }
+    const satisfied = minKeepoutGap >= -1e-3;
+    return {
+      ...base,
+      satisfied,
+      actualMm: Number.isFinite(minKeepoutGap) ? minKeepoutGap : gapRes.gap,
+      targetText: '断缝天线弹片净距 >= 0 mm',
+      message: satisfied ? '' : `${rule.id}: 金属件侵入天线断缝馈电弹片区 (${minKeepoutGap.toFixed(2)} mm)`,
+      points: [gapRes.pA, gapRes.pB],
     };
   }
 
@@ -138,7 +320,19 @@ export function evaluateConstraint(rule, scene, byId, decodedRearField) {
     let diff = 0;
     let targetZ = 0;
 
-    if (rule.mode === 'rear_cover') {
+    if (rule.mode === 'fixed_z' && Number.isFinite(rule.baselineMinZ)) {
+      targetZ = rule.baselineMinZ;
+      diff = b.min[2] - targetZ;
+      const satisfied = Math.abs(diff) <= 0.25;
+      return {
+        ...base,
+        satisfied,
+        actualMm: Math.abs(diff),
+        targetText: `Z 底面 = ${targetZ.toFixed(2)} ±0.25 mm`,
+        message: satisfied ? '' : `${rule.target} Z 安装基准偏差 ${diff.toFixed(2)} mm`,
+        points: null,
+      };
+    } else if (rule.mode === 'rear_cover') {
       const floorZ = decodedRearField
         ? decodedRearField.sampleFloorZ(mod.pose.x, mod.pose.y)
         : scene.envelope?.zRange?.[0] ?? 0;
@@ -248,13 +442,15 @@ export function evaluateScene(scene, decodedRearField = null, { recomputeFill = 
 
     if (m.locked) continue;
 
+    const enforceEnv = scene.settings?.enforceEnvelopeOnRigid !== false;
     const boxes = getWorldBoxes(m);
     let outXY = false;
     let outZ = false;
-    const rearClear = decodedRearField ? decodedRearField.moduleRearClearance(m) : Infinity;
+    const rearClear =
+      enforceEnv && decodedRearField ? decodedRearField.moduleRearClearance(m) : Infinity;
 
     for (const b of boxes) {
-      if (fitPoly.length >= 3 && !boxInsidePolygonXY(b, fitPoly)) {
+      if (enforceEnv && fitPoly.length >= 3 && !boxInsidePolygonXY(b, fitPoly)) {
         outXY = true;
       }
       if (b.min[2] < zRange[0] - 1e-3 || b.max[2] > zRange[1] + 1e-3) {
@@ -299,16 +495,17 @@ export function evaluateScene(scene, decodedRearField = null, { recomputeFill = 
   }
 
   // 3. User constraints
+  const evalCtx = { collisionCount: collisionPairs.length };
   for (const rule of scene.constraints || []) {
-    const res = evaluateConstraint(rule, scene, byId, decodedRearField);
+    const res = evaluateConstraint(rule, scene, byId, decodedRearField, evalCtx);
     constraintResults.push(res);
     if (!res.disabled && !res.satisfied) {
       violations.push({
         kind: 'constraint',
         ruleId: rule.id,
         severity: res.hard ? 'hard' : 'soft',
-        a: rule.a || rule.target,
-        b: rule.b || rule.refModule,
+        a: rule.a || rule.source || rule.target,
+        b: rule.b || rule.target || rule.refModule,
         points: res.points,
         message: res.message,
       });
@@ -367,12 +564,17 @@ function isModulePoseHardValid(scene, mod, candidatePose, decodedRearField) {
     const zRange = scene.envelope?.zRange || [0, 15];
 
     if (mod.kind !== 'fill') {
+      const enforceEnv = scene.settings?.enforceEnvelopeOnRigid !== false;
       const boxes = getWorldBoxes(mod);
       for (const b of boxes) {
-        if (fitPoly.length >= 3 && !boxInsidePolygonXY(b, fitPoly)) return false;
+        if (enforceEnv && fitPoly.length >= 3 && !boxInsidePolygonXY(b, fitPoly)) return false;
         if (b.min[2] < zRange[0] - 1e-3 || b.max[2] > zRange[1] + 1e-3) return false;
       }
-      if (decodedRearField && decodedRearField.moduleRearClearance(mod) < rearClearanceMin - 1e-3) {
+      if (
+        enforceEnv &&
+        decodedRearField &&
+        decodedRearField.moduleRearClearance(mod) < rearClearanceMin - 1e-3
+      ) {
         return false;
       }
 
@@ -387,16 +589,19 @@ function isModulePoseHardValid(scene, mod, candidatePose, decodedRearField) {
     const byId = new Map((scene.modules || []).map((m) => [m.id, m]));
     for (const rule of scene.constraints || []) {
       if (!rule.enabled || rule.hard === false) continue;
+      if (rule.type === 'global_non_overlap') continue;
+      const idA = rule.a ?? rule.source;
+      const idB = rule.b ?? rule.target;
       if (
-        rule.a !== mod.id &&
-        rule.b !== mod.id &&
+        idA !== mod.id &&
+        idB !== mod.id &&
         rule.target !== mod.id &&
         rule.refModule !== mod.id
       ) {
         continue;
       }
       // If the other endpoint is a fill module, skip blocking on stale fill boxes
-      const otherId = rule.a === mod.id ? rule.b : rule.a;
+      const otherId = idA === mod.id ? idB : idA;
       if (otherId && byId.get(otherId)?.kind === 'fill') continue;
 
       const res = evaluateConstraint(rule, scene, byId, decodedRearField);

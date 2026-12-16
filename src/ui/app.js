@@ -11,9 +11,18 @@ import {
   serializeScene,
 } from '../core/model.js';
 import { solveLayout } from '../core/solver.js';
+import { buildStepSplitScene, importConstraintsIntoScene } from '../core/step-scene-adapter.js';
 import { StackupViewport } from './viewport.js';
 
 const STORAGE_KEY = 'phone.stackup.workbench.v1';
+const CATEGORY_LABELS = [
+  ['all', '全部'],
+  ['01-modules', '模组'],
+  ['02-pcb', 'PCB'],
+  ['03-midframe', '中框'],
+  ['04-battery', '电池'],
+  ['05-custom-parts', '定制件'],
+];
 
 function esc(str) {
   return String(str ?? '')
@@ -28,28 +37,45 @@ async function boot() {
   const rearFieldRaw = window.PHONE_REAR_FIELD;
   const rearField = decodeRearField(rearFieldRaw);
 
-  let confirmedLayout = null;
-  try {
-    const resp = await fetch('assets/data/confirmed-layout.json');
-    if (resp.ok) confirmedLayout = await resp.json();
-  } catch (err) {
-    console.warn('Could not load confirmed-layout.json:', err);
-  }
+  const [confirmedLayout, stepManifest, stepConstraints] = await Promise.all([
+    fetch('assets/data/confirmed-layout.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    fetch('assets/data/librem5-step-manifest.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+    fetch('assets/data/librem5-constraints.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+  ]);
 
-  const baseScene = buildLibremScene(libremLayout, rearFieldRaw, confirmedLayout);
+  const cadBaseScene = buildLibremScene(libremLayout, rearFieldRaw, confirmedLayout);
+  const stepBaseScene =
+    stepManifest && stepConstraints
+      ? buildStepSplitScene(stepManifest, stepConstraints, libremLayout, rearFieldRaw)
+      : null;
+
+  let activePreset = 'librem5_cad';
+  let baseScene = cadBaseScene;
   let scene = cloneScene(baseScene);
 
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
-      scene = deserializeScene(saved, baseScene);
+      const parsed = JSON.parse(saved);
+      const looksLikeStep =
+        Array.isArray(parsed?.modules) && parsed.modules.some((m) => m.id === 'midframe_al_6063');
+      if (looksLikeStep && stepBaseScene) {
+        activePreset = 'librem5_step';
+        baseScene = stepBaseScene;
+      }
+      scene = deserializeScene(parsed, baseScene);
       recomputeAllFillModules(scene, rearField);
     }
   } catch {
     scene = cloneScene(baseScene);
   }
 
-  let selectedId = scene.modules.find((m) => m.id === 'battery')?.id || scene.modules[0]?.id || null;
+  let categoryFilter = 'all';
+  let constraintGroupFilter = 'all';
+  let selectedId =
+    scene.modules.find((m) => m.id === 'battery' || m.id === 'battery_pack')?.id ||
+    scene.modules[0]?.id ||
+    null;
   let enforceHardDrag = true;
   let evalData = evaluateScene(scene, rearField, { recomputeFill: true });
 
@@ -87,10 +113,46 @@ async function boot() {
     $('btn-redo').disabled = redoStack.length === 0;
   }
 
+  function renderCategoryFilter() {
+    const bar = $('category-filter');
+    const hasCats = scene.modules.some((m) => Boolean(m.category));
+    bar.hidden = !hasCats;
+    if (!hasCats) return;
+
+    bar.innerHTML = '';
+    for (const [catId, label] of CATEGORY_LABELS) {
+      const btn = document.createElement('button');
+      btn.className = `filter-pill${categoryFilter === catId ? ' active' : ''}`;
+      btn.textContent = label;
+      btn.addEventListener('click', () => {
+        categoryFilter = catId;
+        renderCategoryFilter();
+        renderInstances();
+      });
+      bar.appendChild(btn);
+    }
+
+    if (categoryFilter !== 'all') {
+      const catMods = scene.modules.filter((m) => m.category === categoryFilter);
+      const anyVisible = catMods.some((m) => m.visible);
+      const visBtn = document.createElement('button');
+      visBtn.className = 'filter-pill';
+      visBtn.title = '切换当前分类全部显示/隐藏';
+      visBtn.textContent = anyVisible ? '隐藏此类' : '显示此类';
+      visBtn.addEventListener('click', () => {
+        pushUndo();
+        for (const m of catMods) m.visible = !anyVisible;
+        refreshAll({ recomputeFill: true });
+      });
+      bar.appendChild(visBtn);
+    }
+  }
+
   function refreshAll({ recomputeFill = true, skipInspector = false } = {}) {
     evalData = evaluateScene(scene, rearField, { recomputeFill });
     viewport.updateState(scene, evalData, selectedId);
     renderKPIs();
+    renderCategoryFilter();
     renderInstances();
     renderConstraints();
     renderViolations();
@@ -174,11 +236,18 @@ async function boot() {
 
   function renderInstances() {
     const listEl = $('instance-list');
-    $('instance-count').textContent = String(scene.modules.length);
+    const filtered =
+      categoryFilter === 'all'
+        ? scene.modules
+        : scene.modules.filter((m) => m.category === categoryFilter);
+    $('instance-count').textContent =
+      categoryFilter === 'all'
+        ? String(scene.modules.length)
+        : `${filtered.length}/${scene.modules.length}`;
     const collidingSet = new Set(evalData.collidingModuleIds || []);
     listEl.innerHTML = '';
 
-    for (const m of scene.modules) {
+    for (const m of filtered) {
       const row = document.createElement('div');
       row.className = 'inst-row';
       if (m.id === selectedId) row.classList.add('selected');
@@ -656,16 +725,38 @@ async function boot() {
 
   function renderConstraints() {
     const listEl = $('constraints-list');
-    $('constraint-count').textContent = String(scene.constraints.length);
+    const groupSel = $('constraint-group-filter');
+    const groups = [...new Set(scene.constraints.map((c) => c.group).filter(Boolean))];
+    groupSel.hidden = groups.length === 0;
+    if (groups.length > 0) {
+      if (constraintGroupFilter !== 'all' && !groups.includes(constraintGroupFilter)) {
+        constraintGroupFilter = 'all';
+      }
+      groupSel.innerHTML =
+        '<option value="all">全部分组</option>' +
+        groups.map((g) => `<option value="${esc(g)}">${esc(g)}</option>`).join('');
+      groupSel.value = constraintGroupFilter;
+    } else {
+      constraintGroupFilter = 'all';
+    }
+
+    const filtered =
+      constraintGroupFilter === 'all'
+        ? scene.constraints
+        : scene.constraints.filter((c) => c.group === constraintGroupFilter);
+    $('constraint-count').textContent =
+      constraintGroupFilter === 'all'
+        ? String(scene.constraints.length)
+        : `${filtered.length}/${scene.constraints.length}`;
     const byRuleId = new Map((evalData.constraintResults || []).map((r) => [r.id, r]));
     listEl.innerHTML = '';
 
-    if (scene.constraints.length === 0) {
-      listEl.innerHTML = '<div class="empty-note">暂无自定义约束规则，点击右上角新增</div>';
+    if (filtered.length === 0) {
+      listEl.innerHTML = '<div class="empty-note">暂无匹配约束规则，点击右上角新增</div>';
       return;
     }
 
-    for (const c of scene.constraints) {
+    for (const c of filtered) {
       const res = byRuleId.get(c.id);
       const cls = !c.enabled
         ? ''
@@ -674,10 +765,12 @@ async function boot() {
           : c.hard !== false
             ? 'err'
             : 'warn';
+      const aId = c.a ?? c.source;
+      const bId = c.b ?? c.target;
       const title =
-        c.type === 'mount_z'
+        c.type === 'mount_z' && c.mode !== 'fixed_z'
           ? `${c.target} [${c.mode}]`
-          : `${c.a} ↔ ${c.b} (${c.type})`;
+          : `${aId} ↔ ${bId} (${c.type})`;
 
       const card = document.createElement('div');
       card.className = `rule-card ${cls}`;
@@ -743,12 +836,53 @@ async function boot() {
     }
   }
 
+  function switchPreset(preset) {
+    if (preset === 'librem5_step' && !stepBaseScene) {
+      showToast('未找到 STEP 拆分清单或约束文件');
+      $('scene-preset').value = activePreset;
+      return;
+    }
+    pushUndo();
+    activePreset = preset;
+    baseScene = preset === 'librem5_step' ? stepBaseScene : cadBaseScene;
+    scene = cloneScene(baseScene);
+    categoryFilter = 'all';
+    constraintGroupFilter = 'all';
+    selectedId =
+      scene.modules.find((m) => m.id === 'battery' || m.id === 'battery_pack')?.id ||
+      scene.modules[0]?.id ||
+      null;
+    const desiredRenderMode = preset === 'librem5_step' ? 'boxes' : 'overlay';
+    $('render-mode').value = desiredRenderMode;
+    viewport.setRenderMode(desiredRenderMode);
+    renderTemplates();
+    refreshAll({ recomputeFill: true });
+    showToast(
+      preset === 'librem5_step'
+        ? `已切换到 STEP 31 组件 + ${scene.constraints.length} 条约束模型`
+        : '已切换到 Librem 5 12 模组精简模型'
+    );
+  }
+
+  $('scene-preset').value = activePreset;
+  if (activePreset === 'librem5_step') {
+    $('render-mode').value = 'boxes';
+    viewport.setRenderMode('boxes');
+  }
+  $('scene-preset').addEventListener('change', (e) => switchPreset(e.target.value));
+
+  $('constraint-group-filter').addEventListener('change', (e) => {
+    constraintGroupFilter = e.target.value;
+    renderConstraints();
+  });
+
   // Toolbar bindings
   $('btn-undo').addEventListener('click', () => {
     if (undoStack.length === 0) return;
     redoStack.push(cloneScene(scene));
     scene = undoStack.pop();
     updateUndoButtons();
+    renderTemplates();
     refreshAll({ recomputeFill: true });
   });
 
@@ -757,6 +891,7 @@ async function boot() {
     undoStack.push(cloneScene(scene));
     scene = redoStack.pop();
     updateUndoButtons();
+    renderTemplates();
     refreshAll({ recomputeFill: true });
   });
 
@@ -823,11 +958,43 @@ async function boot() {
     if (!file) return;
     try {
       const txt = await file.text();
+      const parsed = JSON.parse(txt);
       pushUndo();
-      scene = deserializeScene(txt, baseScene);
-      selectedId = scene.modules[0]?.id || null;
-      refreshAll({ recomputeFill: true });
-      showToast(`已导入布局: ${file.name}`);
+
+      if (
+        parsed?.schema === 'librem5-constraints.v1' ||
+        (Array.isArray(parsed?.constraints) && !Array.isArray(parsed?.modules))
+      ) {
+        const referencesStepIds = parsed.constraints.some(
+          (r) => r.source === 'midframe_al_6063' || r.target === 'midframe_al_6063' || r.source === 'battery_pack'
+        );
+        if (referencesStepIds && activePreset !== 'librem5_step' && stepBaseScene) {
+          activePreset = 'librem5_step';
+          baseScene = stepBaseScene;
+          scene = cloneScene(baseScene);
+          $('scene-preset').value = 'librem5_step';
+          $('render-mode').value = 'boxes';
+          viewport.setRenderMode('boxes');
+          selectedId = 'battery_pack';
+          renderTemplates();
+        }
+        const stat = importConstraintsIntoScene(scene, parsed);
+        refreshAll({ recomputeFill: true });
+        showToast(`已导入约束文件 ${file.name}: ${stat.importedCount} 条生效, ${stat.skippedCount} 条跳过`);
+      } else {
+        const looksLikeStep =
+          Array.isArray(parsed?.modules) && parsed.modules.some((m) => m.id === 'midframe_al_6063');
+        if (looksLikeStep && stepBaseScene) {
+          activePreset = 'librem5_step';
+          baseScene = stepBaseScene;
+          $('scene-preset').value = 'librem5_step';
+        }
+        scene = deserializeScene(parsed, baseScene);
+        selectedId = scene.modules[0]?.id || null;
+        renderTemplates();
+        refreshAll({ recomputeFill: true });
+        showToast(`已导入布局: ${file.name}`);
+      }
     } catch (err) {
       showToast(`导入失败: ${err.message}`);
     }
@@ -837,10 +1004,17 @@ async function boot() {
   $('btn-reset').addEventListener('click', () => {
     pushUndo();
     scene = cloneScene(baseScene);
-    selectedId = 'battery';
+    categoryFilter = 'all';
+    constraintGroupFilter = 'all';
+    selectedId = activePreset === 'librem5_step' ? 'battery_pack' : 'battery';
     localStorage.removeItem(STORAGE_KEY);
+    renderTemplates();
     refreshAll({ recomputeFill: true });
-    showToast('已重置为 Librem 5 初始示例布局');
+    showToast(
+      activePreset === 'librem5_step'
+        ? '已重置为 STEP 31 组件示例'
+        : '已重置为 Librem 5 初始示例布局'
+    );
   });
 
   window.addEventListener('keydown', (e) => {

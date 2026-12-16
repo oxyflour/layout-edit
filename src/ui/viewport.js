@@ -340,8 +340,15 @@ export class StackupViewport {
               ? '#fbbf24'
               : mod.color || '#6ec6ff';
 
+          const isShell =
+            mod.id === 'screen' ||
+            mod.id === 'display_lcm' ||
+            mod.id === 'enclosure_covers' ||
+            mod.id === 'midframe_pbt_40gf' ||
+            mod.id === 'midframe_al_6063';
+
           const solidOpacity =
-            mod.id === 'screen'
+            isShell
               ? 0.08
               : isKeepout
                 ? 0.18
@@ -375,7 +382,7 @@ export class StackupViewport {
             new T.LineBasicMaterial({
               color: edgeColor,
               transparent: true,
-              opacity: isSelected ? 1.0 : mod.id === 'screen' ? 0.3 : 0.85,
+              opacity: isSelected ? 1.0 : isShell ? 0.28 : 0.85,
             })
           );
           edges.position.set(cx, cy, cz);
@@ -427,17 +434,25 @@ export class StackupViewport {
       addSegment(c.pA, c.pB, 0xf87171, label, true);
     }
 
+    const ruleById = new Map((this.sceneData.constraints || []).map((c) => [c.id, c]));
+    let tagCount = 0;
+
     for (const r of this.evalData?.constraintResults || []) {
       if (r.disabled || !r.points) continue;
-      if (r.type === 'min_gap' || r.type === 'max_gap' || r.type === 'range_gap') {
-        addSegment(
-          r.points[0],
-          r.points[1],
-          r.satisfied ? 0x34d399 : 0xf87171,
-          `${r.id}: ${r.actualMm.toFixed(2)}mm`,
-          !r.satisfied
-        );
-      }
+      const rawRule = ruleById.get(r.id);
+      const aId = rawRule?.a ?? rawRule?.source;
+      const bId = rawRule?.b ?? rawRule?.target;
+      const isConnected = this.selectedId && (aId === this.selectedId || bId === this.selectedId);
+      if (r.satisfied && !isConnected) continue;
+      if (tagCount >= 12 && r.satisfied) continue;
+      tagCount++;
+      addSegment(
+        r.points[0],
+        r.points[1],
+        r.satisfied ? 0x34d399 : 0xf87171,
+        `${r.id}: ${r.actualMm.toFixed(2)}mm`,
+        !r.satisfied
+      );
     }
 
     this._updateOverlayLabels();

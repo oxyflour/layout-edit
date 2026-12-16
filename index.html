@@ -18,6 +18,10 @@
       </div>
 
       <div class="toolbar-group">
+        <select class="select-sm" id="scene-preset" title="切换场景模型">
+          <option value="librem5_cad">12 模组精简模式</option>
+          <option value="librem5_step">STEP 31 组件 + 34 约束</option>
+        </select>
         <button class="btn" id="btn-undo" title="撤销 (Ctrl+Z)">撤销</button>
         <button class="btn" id="btn-redo" title="重做 (Ctrl+Y)">重做</button>
       </div>
@@ -54,7 +58,7 @@
 
       <div class="toolbar-group">
         <button class="btn" id="btn-export">导出 JSON</button>
-        <button class="btn" id="btn-import">导入</button>
+        <button class="btn" id="btn-import" title="支持导入完整场景 JSON 或 librem5-constraints.v1 约束文件">导入场景/约束</button>
         <input type="file" id="file-import" accept=".json,application/json" hidden />
         <button class="btn btn-danger-ghost" id="btn-reset">重置示例</button>
       </div>
@@ -75,6 +79,7 @@
             <span>场景实例 (<span id="instance-count">0</span>)</span>
             <span class="hint-pill">点击选中</span>
           </div>
+          <div class="filter-bar" id="category-filter" hidden></div>
           <div class="instance-list" id="instance-list"></div>
         </section>
       </aside>
@@ -122,7 +127,12 @@
         <section class="panel" id="constraints-panel">
           <div class="panel-header">
             <span>空间约束规则 (<span id="constraint-count">0</span>)</span>
-            <button class="btn btn-xs btn-accent" id="btn-toggle-add-rule">+ 新增约束</button>
+            <div style="display:flex;gap:4px;align-items:center">
+              <select class="select-xs" id="constraint-group-filter" hidden title="按约束分组过滤">
+                <option value="all">全部分组</option>
+              </select>
+              <button class="btn btn-xs btn-accent" id="btn-toggle-add-rule">+ 新增约束</button>
+            </div>
           </div>
           <div id="add-rule-form" class="add-rule-form" hidden></div>
           <div id="constraints-list" class="constraints-list"></div>

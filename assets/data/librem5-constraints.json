@@ -1,0 +1,3603 @@
+{
+  "schema": "librem5-constraints.v1",
+  "sourceManifest": "assets/data/librem5-step-manifest.json",
+  "units": "mm",
+  "coordinateFrame": "STEP coordinates: origin near chassis center; +Z toward display (front), +Y toward phone top, +X toward right edge. Workbench coordinates = STEP + [0, 1.5, 7.2] mm.",
+  "summary": {
+    "totalComponents": 31,
+    "totalConstraints": 34,
+    "hardConstraints": 33,
+    "softConstraints": 1,
+    "groups": [
+      "G1_global_non_overlap",
+      "G2_chassis_envelope",
+      "G3_aperture_and_datum",
+      "G4_pcb_and_electrical_mating",
+      "G5_battery_bay_autofill",
+      "G6_thermal_stack_and_brackets",
+      "G7_rf_antenna_keepout"
+    ],
+    "intentionalOverlapPairsCount": 267
+  },
+  "intentionalOverlapPairs": [
+    {
+      "a": "display_lcm",
+      "b": "front_camera",
+      "overlapMm": 3.25,
+      "axisGapsMm": [
+        -7.3,
+        -14.737,
+        -3.25
+      ]
+    },
+    {
+      "a": "display_lcm",
+      "b": "speaker_box",
+      "overlapMm": 1.65,
+      "axisGapsMm": [
+        -68.999,
+        -13.66,
+        -1.65
+      ]
+    },
+    {
+      "a": "display_lcm",
+      "b": "earpiece",
+      "overlapMm": 1.043,
+      "axisGapsMm": [
+        -12,
+        -6,
+        -1.043
+      ]
+    },
+    {
+      "a": "display_lcm",
+      "b": "sim_sd_assembly",
+      "overlapMm": 0.72,
+      "axisGapsMm": [
+        -29.922,
+        -19.088,
+        -0.72
+      ]
+    },
+    {
+      "a": "display_lcm",
+      "b": "usb_c_port",
+      "overlapMm": 0.1,
+      "axisGapsMm": [
+        -11.34,
+        -7.02,
+        -0.1
+      ]
+    },
+    {
+      "a": "display_lcm",
+      "b": "audio_jack_35mm",
+      "overlapMm": 0.624,
+      "axisGapsMm": [
+        -8.3,
+        -3.112,
+        -0.624
+      ]
+    },
+    {
+      "a": "display_lcm",
+      "b": "side_key_fpc",
+      "overlapMm": 0.85,
+      "axisGapsMm": [
+        -7.075,
+        -38.3,
+        -0.85
+      ]
+    },
+    {
+      "a": "display_lcm",
+      "b": "als_led_flash",
+      "overlapMm": 2.473,
+      "axisGapsMm": [
+        -28.366,
+        -12.338,
+        -2.473
+      ]
+    },
+    {
+      "a": "display_lcm",
+      "b": "main_pcb_shields",
+      "overlapMm": 0.423,
+      "axisGapsMm": [
+        -65.314,
+        -55.442,
+        -0.423
+      ]
+    },
+    {
+      "a": "display_lcm",
+      "b": "main_pcb_connectors",
+      "overlapMm": 1.061,
+      "axisGapsMm": [
+        -62.968,
+        -76.68,
+        -1.061
+      ]
+    },
+    {
+      "a": "display_lcm",
+      "b": "usb_subboard_bare",
+      "overlapMm": 0.23,
+      "axisGapsMm": [
+        -68.95,
+        -14.06,
+        -0.23
+      ]
+    },
+    {
+      "a": "display_lcm",
+      "b": "usb_subboard_components",
+      "overlapMm": 1.281,
+      "axisGapsMm": [
+        -64.757,
+        -15.443,
+        -1.281
+      ]
+    },
+    {
+      "a": "display_lcm",
+      "b": "main_pcb_smd",
+      "overlapMm": 0.623,
+      "axisGapsMm": [
+        -64.216,
+        -69.608,
+        -0.623
+      ]
+    },
+    {
+      "a": "display_lcm",
+      "b": "midframe_al_6063",
+      "overlapMm": 3.75,
+      "axisGapsMm": [
+        -69.9,
+        -147.72,
+        -3.75
+      ]
+    },
+    {
+      "a": "display_lcm",
+      "b": "midframe_pbt_40gf",
+      "overlapMm": 3.75,
+      "axisGapsMm": [
+        -69.9,
+        -147.72,
+        -3.75
+      ]
+    },
+    {
+      "a": "display_lcm",
+      "b": "midframe_inserts",
+      "overlapMm": 0.8,
+      "axisGapsMm": [
+        -67.2,
+        -147.004,
+        -0.8
+      ]
+    },
+    {
+      "a": "display_lcm",
+      "b": "battery_pack",
+      "overlapMm": 0.45,
+      "axisGapsMm": [
+        -60,
+        -57,
+        -0.45
+      ]
+    },
+    {
+      "a": "display_lcm",
+      "b": "enclosure_covers",
+      "overlapMm": 0.45,
+      "axisGapsMm": [
+        -69.9,
+        -147.72,
+        -0.45
+      ]
+    },
+    {
+      "a": "display_lcm",
+      "b": "internal_brackets",
+      "overlapMm": 0.85,
+      "axisGapsMm": [
+        -68.951,
+        -73.698,
+        -0.85
+      ]
+    },
+    {
+      "a": "display_lcm",
+      "b": "thermal_parts",
+      "overlapMm": 1.95,
+      "axisGapsMm": [
+        -66.7,
+        -131.11,
+        -1.95
+      ]
+    },
+    {
+      "a": "display_lcm",
+      "b": "seals_meshes_optics",
+      "overlapMm": 3.47,
+      "axisGapsMm": [
+        -59.483,
+        -147.72,
+        -3.47
+      ]
+    },
+    {
+      "a": "front_camera",
+      "b": "als_led_flash",
+      "overlapMm": 3.4,
+      "axisGapsMm": [
+        -7.3,
+        -12.338,
+        -3.4
+      ]
+    },
+    {
+      "a": "front_camera",
+      "b": "main_pcb_shields",
+      "overlapMm": 1.35,
+      "axisGapsMm": [
+        -7.3,
+        -4.458,
+        -1.35
+      ]
+    },
+    {
+      "a": "front_camera",
+      "b": "main_pcb_connectors",
+      "overlapMm": 1.988,
+      "axisGapsMm": [
+        -7.3,
+        -14.932,
+        -1.988
+      ]
+    },
+    {
+      "a": "front_camera",
+      "b": "main_pcb_smd",
+      "overlapMm": 1.55,
+      "axisGapsMm": [
+        -7.3,
+        -10.531,
+        -1.55
+      ]
+    },
+    {
+      "a": "front_camera",
+      "b": "midframe_al_6063",
+      "overlapMm": 4.177,
+      "axisGapsMm": [
+        -7.3,
+        -14.932,
+        -4.177
+      ]
+    },
+    {
+      "a": "front_camera",
+      "b": "midframe_pbt_40gf",
+      "overlapMm": 4.177,
+      "axisGapsMm": [
+        -7.3,
+        -14.932,
+        -4.177
+      ]
+    },
+    {
+      "a": "front_camera",
+      "b": "midframe_inserts",
+      "overlapMm": 1.727,
+      "axisGapsMm": [
+        -7.3,
+        -14.331,
+        -1.727
+      ]
+    },
+    {
+      "a": "front_camera",
+      "b": "enclosure_covers",
+      "overlapMm": 1.377,
+      "axisGapsMm": [
+        -7.3,
+        -14.932,
+        -1.377
+      ]
+    },
+    {
+      "a": "front_camera",
+      "b": "internal_brackets",
+      "overlapMm": 1.777,
+      "axisGapsMm": [
+        -7.3,
+        -14.242,
+        -1.777
+      ]
+    },
+    {
+      "a": "front_camera",
+      "b": "thermal_parts",
+      "overlapMm": 2.877,
+      "axisGapsMm": [
+        -7.3,
+        -7.887,
+        -2.877
+      ]
+    },
+    {
+      "a": "front_camera",
+      "b": "seals_meshes_optics",
+      "overlapMm": 4.177,
+      "axisGapsMm": [
+        -7.3,
+        -14.932,
+        -4.177
+      ]
+    },
+    {
+      "a": "rear_camera",
+      "b": "haptic_motor",
+      "overlapMm": 0.431,
+      "axisGapsMm": [
+        -0.431,
+        -10.387,
+        -3.402
+      ]
+    },
+    {
+      "a": "rear_camera",
+      "b": "microphones",
+      "overlapMm": 0.862,
+      "axisGapsMm": [
+        -9.228,
+        -11,
+        -0.862
+      ]
+    },
+    {
+      "a": "rear_camera",
+      "b": "als_led_flash",
+      "overlapMm": 6.595,
+      "axisGapsMm": [
+        -26.244,
+        -9.101,
+        -6.595
+      ]
+    },
+    {
+      "a": "rear_camera",
+      "b": "main_pcb_shields",
+      "overlapMm": 1.652,
+      "axisGapsMm": [
+        -29.25,
+        -6.042,
+        -1.652
+      ]
+    },
+    {
+      "a": "rear_camera",
+      "b": "main_pcb_connectors",
+      "overlapMm": 5.025,
+      "axisGapsMm": [
+        -29.25,
+        -11,
+        -5.025
+      ]
+    },
+    {
+      "a": "rear_camera",
+      "b": "main_pcb_smd",
+      "overlapMm": 2.102,
+      "axisGapsMm": [
+        -29.25,
+        -11,
+        -2.102
+      ]
+    },
+    {
+      "a": "rear_camera",
+      "b": "midframe_al_6063",
+      "overlapMm": 2.375,
+      "axisGapsMm": [
+        -29.25,
+        -11,
+        -2.375
+      ]
+    },
+    {
+      "a": "rear_camera",
+      "b": "midframe_pbt_40gf",
+      "overlapMm": 3.175,
+      "axisGapsMm": [
+        -29.25,
+        -11,
+        -3.175
+      ]
+    },
+    {
+      "a": "rear_camera",
+      "b": "midframe_inserts",
+      "overlapMm": 5.975,
+      "axisGapsMm": [
+        -29.25,
+        -11,
+        -5.975
+      ]
+    },
+    {
+      "a": "rear_camera",
+      "b": "enclosure_covers",
+      "overlapMm": 6.595,
+      "axisGapsMm": [
+        -29.25,
+        -11,
+        -6.595
+      ]
+    },
+    {
+      "a": "rear_camera",
+      "b": "internal_brackets",
+      "overlapMm": 6.325,
+      "axisGapsMm": [
+        -29.25,
+        -11,
+        -6.325
+      ]
+    },
+    {
+      "a": "rear_camera",
+      "b": "thermal_parts",
+      "overlapMm": 5.475,
+      "axisGapsMm": [
+        -29.25,
+        -9.471,
+        -5.475
+      ]
+    },
+    {
+      "a": "rear_camera",
+      "b": "seals_meshes_optics",
+      "overlapMm": 3.562,
+      "axisGapsMm": [
+        -29.25,
+        -11,
+        -3.562
+      ]
+    },
+    {
+      "a": "speaker_box",
+      "b": "usb_c_port",
+      "overlapMm": 3.16,
+      "axisGapsMm": [
+        -11.34,
+        -8.079,
+        -3.16
+      ]
+    },
+    {
+      "a": "speaker_box",
+      "b": "microphones",
+      "overlapMm": 2.787,
+      "axisGapsMm": [
+        -9.228,
+        -11.9,
+        -2.787
+      ]
+    },
+    {
+      "a": "speaker_box",
+      "b": "usb_subboard_bare",
+      "overlapMm": 0.88,
+      "axisGapsMm": [
+        -68.749,
+        -13.975,
+        -0.88
+      ]
+    },
+    {
+      "a": "speaker_box",
+      "b": "usb_subboard_components",
+      "overlapMm": 3.261,
+      "axisGapsMm": [
+        -64.556,
+        -12.739,
+        -3.261
+      ]
+    },
+    {
+      "a": "speaker_box",
+      "b": "midframe_al_6063",
+      "overlapMm": 6.6,
+      "axisGapsMm": [
+        -68.999,
+        -14.719,
+        -6.6
+      ]
+    },
+    {
+      "a": "speaker_box",
+      "b": "midframe_pbt_40gf",
+      "overlapMm": 7.4,
+      "axisGapsMm": [
+        -68.999,
+        -14.719,
+        -7.4
+      ]
+    },
+    {
+      "a": "speaker_box",
+      "b": "midframe_inserts",
+      "overlapMm": 9.1,
+      "axisGapsMm": [
+        -66.999,
+        -13.35,
+        -9.1
+      ]
+    },
+    {
+      "a": "speaker_box",
+      "b": "enclosure_covers",
+      "overlapMm": 8.75,
+      "axisGapsMm": [
+        -68.999,
+        -14.719,
+        -8.75
+      ]
+    },
+    {
+      "a": "speaker_box",
+      "b": "thermal_parts",
+      "overlapMm": 3.9,
+      "axisGapsMm": [
+        -66.7,
+        -3.9,
+        -9.7
+      ]
+    },
+    {
+      "a": "speaker_box",
+      "b": "seals_meshes_optics",
+      "overlapMm": 7.787,
+      "axisGapsMm": [
+        -59.483,
+        -14.527,
+        -7.787
+      ]
+    },
+    {
+      "a": "earpiece",
+      "b": "microphones",
+      "overlapMm": 0.998,
+      "axisGapsMm": [
+        -3.225,
+        -4.739,
+        -0.998
+      ]
+    },
+    {
+      "a": "earpiece",
+      "b": "als_led_flash",
+      "overlapMm": 2.691,
+      "axisGapsMm": [
+        -10.009,
+        -4.315,
+        -2.691
+      ]
+    },
+    {
+      "a": "earpiece",
+      "b": "main_pcb_bare",
+      "overlapMm": 0.471,
+      "axisGapsMm": [
+        -12,
+        -6,
+        -0.471
+      ]
+    },
+    {
+      "a": "earpiece",
+      "b": "main_pcb_connectors",
+      "overlapMm": 2.691,
+      "axisGapsMm": [
+        -12,
+        -6,
+        -2.691
+      ]
+    },
+    {
+      "a": "earpiece",
+      "b": "main_pcb_smd",
+      "overlapMm": 2.193,
+      "axisGapsMm": [
+        -12,
+        -2.193,
+        -2.271
+      ]
+    },
+    {
+      "a": "earpiece",
+      "b": "midframe_al_6063",
+      "overlapMm": 2.691,
+      "axisGapsMm": [
+        -12,
+        -6,
+        -2.691
+      ]
+    },
+    {
+      "a": "earpiece",
+      "b": "midframe_pbt_40gf",
+      "overlapMm": 2.691,
+      "axisGapsMm": [
+        -12,
+        -6,
+        -2.691
+      ]
+    },
+    {
+      "a": "earpiece",
+      "b": "midframe_inserts",
+      "overlapMm": 2.448,
+      "axisGapsMm": [
+        -12,
+        -5.993,
+        -2.448
+      ]
+    },
+    {
+      "a": "earpiece",
+      "b": "enclosure_covers",
+      "overlapMm": 2.098,
+      "axisGapsMm": [
+        -12,
+        -6,
+        -2.098
+      ]
+    },
+    {
+      "a": "earpiece",
+      "b": "internal_brackets",
+      "overlapMm": 2.498,
+      "axisGapsMm": [
+        -12,
+        -5.904,
+        -2.498
+      ]
+    },
+    {
+      "a": "earpiece",
+      "b": "seals_meshes_optics",
+      "overlapMm": 2.691,
+      "axisGapsMm": [
+        -12,
+        -6,
+        -2.691
+      ]
+    },
+    {
+      "a": "wifi_m2_2230",
+      "b": "main_pcb_connectors",
+      "overlapMm": 2.6,
+      "axisGapsMm": [
+        -21.928,
+        -30.002,
+        -2.6
+      ]
+    },
+    {
+      "a": "wifi_m2_2230",
+      "b": "midframe_pbt_40gf",
+      "overlapMm": 0.75,
+      "axisGapsMm": [
+        -22.002,
+        -30.002,
+        -0.75
+      ]
+    },
+    {
+      "a": "wifi_m2_2230",
+      "b": "midframe_inserts",
+      "overlapMm": 2.9,
+      "axisGapsMm": [
+        -22.002,
+        -30.002,
+        -2.9
+      ]
+    },
+    {
+      "a": "wifi_m2_2230",
+      "b": "enclosure_covers",
+      "overlapMm": 2.9,
+      "axisGapsMm": [
+        -22.002,
+        -30.002,
+        -2.9
+      ]
+    },
+    {
+      "a": "wifi_m2_2230",
+      "b": "internal_brackets",
+      "overlapMm": 2.9,
+      "axisGapsMm": [
+        -22.002,
+        -30.002,
+        -2.9
+      ]
+    },
+    {
+      "a": "wifi_m2_2230",
+      "b": "thermal_parts",
+      "overlapMm": 2.9,
+      "axisGapsMm": [
+        -22.002,
+        -30.002,
+        -2.9
+      ]
+    },
+    {
+      "a": "wifi_m2_2230",
+      "b": "mechanical_keys",
+      "overlapMm": 1.28,
+      "axisGapsMm": [
+        -22.002,
+        -28.344,
+        -1.28
+      ]
+    },
+    {
+      "a": "wifi_m2_2230",
+      "b": "seals_meshes_optics",
+      "overlapMm": 1.137,
+      "axisGapsMm": [
+        -21.975,
+        -30.002,
+        -1.137
+      ]
+    },
+    {
+      "a": "modem_4g_m2",
+      "b": "main_pcb_connectors",
+      "overlapMm": 2.073,
+      "axisGapsMm": [
+        -29.997,
+        -42.008,
+        -2.073
+      ]
+    },
+    {
+      "a": "modem_4g_m2",
+      "b": "midframe_pbt_40gf",
+      "overlapMm": 0.223,
+      "axisGapsMm": [
+        -30.007,
+        -42.008,
+        -0.223
+      ]
+    },
+    {
+      "a": "modem_4g_m2",
+      "b": "midframe_inserts",
+      "overlapMm": 2.6,
+      "axisGapsMm": [
+        -30.007,
+        -42.008,
+        -2.6
+      ]
+    },
+    {
+      "a": "modem_4g_m2",
+      "b": "enclosure_covers",
+      "overlapMm": 2.6,
+      "axisGapsMm": [
+        -30.007,
+        -42.008,
+        -2.6
+      ]
+    },
+    {
+      "a": "modem_4g_m2",
+      "b": "internal_brackets",
+      "overlapMm": 2.6,
+      "axisGapsMm": [
+        -30.007,
+        -42.008,
+        -2.6
+      ]
+    },
+    {
+      "a": "modem_4g_m2",
+      "b": "thermal_parts",
+      "overlapMm": 2.523,
+      "axisGapsMm": [
+        -30.007,
+        -42.008,
+        -2.523
+      ]
+    },
+    {
+      "a": "modem_4g_m2",
+      "b": "mechanical_keys",
+      "overlapMm": 0.753,
+      "axisGapsMm": [
+        -30.007,
+        -33.533,
+        -0.753
+      ]
+    },
+    {
+      "a": "modem_4g_m2",
+      "b": "seals_meshes_optics",
+      "overlapMm": 0.61,
+      "axisGapsMm": [
+        -26.465,
+        -42.008,
+        -0.61
+      ]
+    },
+    {
+      "a": "sim_sd_assembly",
+      "b": "main_pcb_bare",
+      "overlapMm": 1.103,
+      "axisGapsMm": [
+        -27.772,
+        -18.944,
+        -1.103
+      ]
+    },
+    {
+      "a": "sim_sd_assembly",
+      "b": "main_pcb_shields",
+      "overlapMm": 2.703,
+      "axisGapsMm": [
+        -27.687,
+        -10.451,
+        -2.703
+      ]
+    },
+    {
+      "a": "sim_sd_assembly",
+      "b": "main_pcb_connectors",
+      "overlapMm": 3,
+      "axisGapsMm": [
+        -26.54,
+        -19.088,
+        -3
+      ]
+    },
+    {
+      "a": "sim_sd_assembly",
+      "b": "main_pcb_smd",
+      "overlapMm": 2.903,
+      "axisGapsMm": [
+        -26.617,
+        -18.544,
+        -2.903
+      ]
+    },
+    {
+      "a": "sim_sd_assembly",
+      "b": "midframe_al_6063",
+      "overlapMm": 3,
+      "axisGapsMm": [
+        -32.322,
+        -19.088,
+        -3
+      ]
+    },
+    {
+      "a": "sim_sd_assembly",
+      "b": "midframe_pbt_40gf",
+      "overlapMm": 3,
+      "axisGapsMm": [
+        -32.322,
+        -19.088,
+        -3
+      ]
+    },
+    {
+      "a": "sim_sd_assembly",
+      "b": "midframe_inserts",
+      "overlapMm": 3,
+      "axisGapsMm": [
+        -30.622,
+        -19.088,
+        -3
+      ]
+    },
+    {
+      "a": "sim_sd_assembly",
+      "b": "enclosure_covers",
+      "overlapMm": 2.73,
+      "axisGapsMm": [
+        -32.322,
+        -19.088,
+        -2.73
+      ]
+    },
+    {
+      "a": "sim_sd_assembly",
+      "b": "internal_brackets",
+      "overlapMm": 3,
+      "axisGapsMm": [
+        -28.973,
+        -18.923,
+        -3
+      ]
+    },
+    {
+      "a": "sim_sd_assembly",
+      "b": "thermal_parts",
+      "overlapMm": 3,
+      "axisGapsMm": [
+        -28.322,
+        -19.088,
+        -3
+      ]
+    },
+    {
+      "a": "sim_sd_assembly",
+      "b": "seals_meshes_optics",
+      "overlapMm": 3,
+      "axisGapsMm": [
+        -26.587,
+        -19.088,
+        -3
+      ]
+    },
+    {
+      "a": "smartcard_reader",
+      "b": "main_pcb_bare",
+      "overlapMm": 0.053,
+      "axisGapsMm": [
+        -16.751,
+        -17.33,
+        -0.053
+      ]
+    },
+    {
+      "a": "smartcard_reader",
+      "b": "main_pcb_shields",
+      "overlapMm": 1.501,
+      "axisGapsMm": [
+        -16.751,
+        -9.213,
+        -1.501
+      ]
+    },
+    {
+      "a": "smartcard_reader",
+      "b": "main_pcb_connectors",
+      "overlapMm": 1.501,
+      "axisGapsMm": [
+        -16.751,
+        -17.33,
+        -1.501
+      ]
+    },
+    {
+      "a": "smartcard_reader",
+      "b": "main_pcb_smd",
+      "overlapMm": 1.501,
+      "axisGapsMm": [
+        -16.751,
+        -17.306,
+        -1.501
+      ]
+    },
+    {
+      "a": "smartcard_reader",
+      "b": "midframe_al_6063",
+      "overlapMm": 1.501,
+      "axisGapsMm": [
+        -16.751,
+        -17.33,
+        -1.501
+      ]
+    },
+    {
+      "a": "smartcard_reader",
+      "b": "midframe_pbt_40gf",
+      "overlapMm": 1.501,
+      "axisGapsMm": [
+        -16.751,
+        -17.33,
+        -1.501
+      ]
+    },
+    {
+      "a": "smartcard_reader",
+      "b": "midframe_inserts",
+      "overlapMm": 1.501,
+      "axisGapsMm": [
+        -16.751,
+        -17.33,
+        -1.501
+      ]
+    },
+    {
+      "a": "smartcard_reader",
+      "b": "enclosure_covers",
+      "overlapMm": 1.501,
+      "axisGapsMm": [
+        -16.751,
+        -17.33,
+        -1.501
+      ]
+    },
+    {
+      "a": "smartcard_reader",
+      "b": "internal_brackets",
+      "overlapMm": 1.501,
+      "axisGapsMm": [
+        -16.751,
+        -17.33,
+        -1.501
+      ]
+    },
+    {
+      "a": "smartcard_reader",
+      "b": "thermal_parts",
+      "overlapMm": 1.501,
+      "axisGapsMm": [
+        -16.751,
+        -17.33,
+        -1.501
+      ]
+    },
+    {
+      "a": "smartcard_reader",
+      "b": "seals_meshes_optics",
+      "overlapMm": 1.501,
+      "axisGapsMm": [
+        -16.751,
+        -17.33,
+        -1.501
+      ]
+    },
+    {
+      "a": "usb_c_port",
+      "b": "microphones",
+      "overlapMm": 2.41,
+      "axisGapsMm": [
+        -2.875,
+        -5.26,
+        -2.41
+      ]
+    },
+    {
+      "a": "usb_c_port",
+      "b": "usb_subboard_bare",
+      "overlapMm": 0.75,
+      "axisGapsMm": [
+        -11.34,
+        -7.335,
+        -0.75
+      ]
+    },
+    {
+      "a": "usb_c_port",
+      "b": "usb_subboard_components",
+      "overlapMm": 2.08,
+      "axisGapsMm": [
+        -11.34,
+        -6.099,
+        -2.08
+      ]
+    },
+    {
+      "a": "usb_c_port",
+      "b": "midframe_al_6063",
+      "overlapMm": 3.16,
+      "axisGapsMm": [
+        -11.34,
+        -8.101,
+        -3.16
+      ]
+    },
+    {
+      "a": "usb_c_port",
+      "b": "midframe_pbt_40gf",
+      "overlapMm": 3.16,
+      "axisGapsMm": [
+        -11.34,
+        -8.101,
+        -3.16
+      ]
+    },
+    {
+      "a": "usb_c_port",
+      "b": "midframe_inserts",
+      "overlapMm": 3.16,
+      "axisGapsMm": [
+        -11.34,
+        -6.71,
+        -3.16
+      ]
+    },
+    {
+      "a": "usb_c_port",
+      "b": "enclosure_covers",
+      "overlapMm": 3.16,
+      "axisGapsMm": [
+        -11.34,
+        -8.101,
+        -3.16
+      ]
+    },
+    {
+      "a": "usb_c_port",
+      "b": "seals_meshes_optics",
+      "overlapMm": 3.16,
+      "axisGapsMm": [
+        -11.34,
+        -7.887,
+        -3.16
+      ]
+    },
+    {
+      "a": "audio_jack_35mm",
+      "b": "main_pcb_bare",
+      "overlapMm": 1.2,
+      "axisGapsMm": [
+        -8.3,
+        -3.198,
+        -1.2
+      ]
+    },
+    {
+      "a": "audio_jack_35mm",
+      "b": "main_pcb_connectors",
+      "overlapMm": 3.1,
+      "axisGapsMm": [
+        -8.3,
+        -4.433,
+        -3.1
+      ]
+    },
+    {
+      "a": "audio_jack_35mm",
+      "b": "midframe_al_6063",
+      "overlapMm": 3.1,
+      "axisGapsMm": [
+        -8.3,
+        -4.433,
+        -3.1
+      ]
+    },
+    {
+      "a": "audio_jack_35mm",
+      "b": "midframe_pbt_40gf",
+      "overlapMm": 3.1,
+      "axisGapsMm": [
+        -8.3,
+        -4.433,
+        -3.1
+      ]
+    },
+    {
+      "a": "audio_jack_35mm",
+      "b": "midframe_inserts",
+      "overlapMm": 2.706,
+      "axisGapsMm": [
+        -8.3,
+        -2.706,
+        -3.1
+      ]
+    },
+    {
+      "a": "audio_jack_35mm",
+      "b": "enclosure_covers",
+      "overlapMm": 2.926,
+      "axisGapsMm": [
+        -8.3,
+        -4.433,
+        -2.926
+      ]
+    },
+    {
+      "a": "audio_jack_35mm",
+      "b": "internal_brackets",
+      "overlapMm": 2.617,
+      "axisGapsMm": [
+        -8.3,
+        -2.617,
+        -3.1
+      ]
+    },
+    {
+      "a": "audio_jack_35mm",
+      "b": "seals_meshes_optics",
+      "overlapMm": 3.1,
+      "axisGapsMm": [
+        -8.3,
+        -3.852,
+        -3.1
+      ]
+    },
+    {
+      "a": "haptic_motor",
+      "b": "als_led_flash",
+      "overlapMm": 2.553,
+      "axisGapsMm": [
+        -2.553,
+        -8.488,
+        -3.6
+      ]
+    },
+    {
+      "a": "haptic_motor",
+      "b": "main_pcb_shields",
+      "overlapMm": 1.85,
+      "axisGapsMm": [
+        -4.61,
+        -6.575,
+        -1.85
+      ]
+    },
+    {
+      "a": "haptic_motor",
+      "b": "main_pcb_connectors",
+      "overlapMm": 3.6,
+      "axisGapsMm": [
+        -4.61,
+        -10.92,
+        -3.6
+      ]
+    },
+    {
+      "a": "haptic_motor",
+      "b": "main_pcb_smd",
+      "overlapMm": 2.3,
+      "axisGapsMm": [
+        -4.61,
+        -10.92,
+        -2.3
+      ]
+    },
+    {
+      "a": "haptic_motor",
+      "b": "midframe_al_6063",
+      "overlapMm": 2.573,
+      "axisGapsMm": [
+        -4.61,
+        -10.92,
+        -2.573
+      ]
+    },
+    {
+      "a": "haptic_motor",
+      "b": "midframe_pbt_40gf",
+      "overlapMm": 3.373,
+      "axisGapsMm": [
+        -4.61,
+        -10.92,
+        -3.373
+      ]
+    },
+    {
+      "a": "haptic_motor",
+      "b": "midframe_inserts",
+      "overlapMm": 3.6,
+      "axisGapsMm": [
+        -4.61,
+        -10.92,
+        -3.6
+      ]
+    },
+    {
+      "a": "haptic_motor",
+      "b": "enclosure_covers",
+      "overlapMm": 3.6,
+      "axisGapsMm": [
+        -4.61,
+        -10.92,
+        -3.6
+      ]
+    },
+    {
+      "a": "haptic_motor",
+      "b": "internal_brackets",
+      "overlapMm": 3.6,
+      "axisGapsMm": [
+        -4.61,
+        -10.92,
+        -3.6
+      ]
+    },
+    {
+      "a": "haptic_motor",
+      "b": "thermal_parts",
+      "overlapMm": 3.6,
+      "axisGapsMm": [
+        -4.61,
+        -10.004,
+        -3.6
+      ]
+    },
+    {
+      "a": "haptic_motor",
+      "b": "seals_meshes_optics",
+      "overlapMm": 3.6,
+      "axisGapsMm": [
+        -4.61,
+        -10.92,
+        -3.6
+      ]
+    },
+    {
+      "a": "microphones",
+      "b": "als_led_flash",
+      "overlapMm": 2.787,
+      "axisGapsMm": [
+        -9.228,
+        -12.338,
+        -2.787
+      ]
+    },
+    {
+      "a": "microphones",
+      "b": "main_pcb_bare",
+      "overlapMm": 1.2,
+      "axisGapsMm": [
+        -9.228,
+        -72.554,
+        -1.2
+      ]
+    },
+    {
+      "a": "microphones",
+      "b": "main_pcb_shields",
+      "overlapMm": 2.787,
+      "axisGapsMm": [
+        -9.228,
+        -55.442,
+        -2.787
+      ]
+    },
+    {
+      "a": "microphones",
+      "b": "main_pcb_connectors",
+      "overlapMm": 2.787,
+      "axisGapsMm": [
+        -9.228,
+        -75.02,
+        -2.787
+      ]
+    },
+    {
+      "a": "microphones",
+      "b": "usb_subboard_components",
+      "overlapMm": 1.33,
+      "axisGapsMm": [
+        -9.228,
+        -14.604,
+        -1.33
+      ]
+    },
+    {
+      "a": "microphones",
+      "b": "main_pcb_smd",
+      "overlapMm": 2.787,
+      "axisGapsMm": [
+        -9.228,
+        -69.608,
+        -2.787
+      ]
+    },
+    {
+      "a": "microphones",
+      "b": "midframe_al_6063",
+      "overlapMm": 2.787,
+      "axisGapsMm": [
+        -9.228,
+        -144.3,
+        -2.787
+      ]
+    },
+    {
+      "a": "microphones",
+      "b": "midframe_pbt_40gf",
+      "overlapMm": 2.787,
+      "axisGapsMm": [
+        -9.228,
+        -144.3,
+        -2.787
+      ]
+    },
+    {
+      "a": "microphones",
+      "b": "midframe_inserts",
+      "overlapMm": 2.787,
+      "axisGapsMm": [
+        -9.228,
+        -144.3,
+        -2.787
+      ]
+    },
+    {
+      "a": "microphones",
+      "b": "battery_pack",
+      "overlapMm": 2.787,
+      "axisGapsMm": [
+        -9.228,
+        -57,
+        -2.787
+      ]
+    },
+    {
+      "a": "microphones",
+      "b": "enclosure_covers",
+      "overlapMm": 2.787,
+      "axisGapsMm": [
+        -9.228,
+        -144.3,
+        -2.787
+      ]
+    },
+    {
+      "a": "microphones",
+      "b": "internal_brackets",
+      "overlapMm": 2.787,
+      "axisGapsMm": [
+        -9.228,
+        -72.533,
+        -2.787
+      ]
+    },
+    {
+      "a": "microphones",
+      "b": "thermal_parts",
+      "overlapMm": 2.787,
+      "axisGapsMm": [
+        -9.228,
+        -131.11,
+        -2.787
+      ]
+    },
+    {
+      "a": "microphones",
+      "b": "mechanical_keys",
+      "overlapMm": 2.787,
+      "axisGapsMm": [
+        -9.228,
+        -35,
+        -2.787
+      ]
+    },
+    {
+      "a": "microphones",
+      "b": "seals_meshes_optics",
+      "overlapMm": 2.787,
+      "axisGapsMm": [
+        -9.228,
+        -144.3,
+        -2.787
+      ]
+    },
+    {
+      "a": "kill_switches",
+      "b": "main_pcb_bare",
+      "overlapMm": 0.552,
+      "axisGapsMm": [
+        -3.753,
+        -29.8,
+        -0.552
+      ]
+    },
+    {
+      "a": "kill_switches",
+      "b": "main_pcb_shields",
+      "overlapMm": 1.9,
+      "axisGapsMm": [
+        -3.668,
+        -29.8,
+        -1.9
+      ]
+    },
+    {
+      "a": "kill_switches",
+      "b": "main_pcb_connectors",
+      "overlapMm": 1.9,
+      "axisGapsMm": [
+        -2.521,
+        -29.8,
+        -1.9
+      ]
+    },
+    {
+      "a": "kill_switches",
+      "b": "main_pcb_smd",
+      "overlapMm": 1.9,
+      "axisGapsMm": [
+        -2.598,
+        -29.8,
+        -1.9
+      ]
+    },
+    {
+      "a": "kill_switches",
+      "b": "midframe_al_6063",
+      "overlapMm": 1.9,
+      "axisGapsMm": [
+        -4.25,
+        -29.8,
+        -1.9
+      ]
+    },
+    {
+      "a": "kill_switches",
+      "b": "midframe_pbt_40gf",
+      "overlapMm": 1.9,
+      "axisGapsMm": [
+        -4.25,
+        -29.8,
+        -1.9
+      ]
+    },
+    {
+      "a": "kill_switches",
+      "b": "midframe_inserts",
+      "overlapMm": 1.9,
+      "axisGapsMm": [
+        -4.25,
+        -29.8,
+        -1.9
+      ]
+    },
+    {
+      "a": "kill_switches",
+      "b": "enclosure_covers",
+      "overlapMm": 1.9,
+      "axisGapsMm": [
+        -4.25,
+        -29.8,
+        -1.9
+      ]
+    },
+    {
+      "a": "kill_switches",
+      "b": "internal_brackets",
+      "overlapMm": 1.9,
+      "axisGapsMm": [
+        -4.25,
+        -29.8,
+        -1.9
+      ]
+    },
+    {
+      "a": "kill_switches",
+      "b": "thermal_parts",
+      "overlapMm": 1.9,
+      "axisGapsMm": [
+        -4.25,
+        -29.8,
+        -1.9
+      ]
+    },
+    {
+      "a": "kill_switches",
+      "b": "mechanical_keys",
+      "overlapMm": 1.9,
+      "axisGapsMm": [
+        -4.25,
+        -29.8,
+        -1.9
+      ]
+    },
+    {
+      "a": "kill_switches",
+      "b": "seals_meshes_optics",
+      "overlapMm": 1.9,
+      "axisGapsMm": [
+        -2.568,
+        -29.8,
+        -1.9
+      ]
+    },
+    {
+      "a": "side_key_fpc",
+      "b": "main_pcb_bare",
+      "overlapMm": 1.2,
+      "axisGapsMm": [
+        -4.925,
+        -38.3,
+        -1.2
+      ]
+    },
+    {
+      "a": "side_key_fpc",
+      "b": "main_pcb_shields",
+      "overlapMm": 4.65,
+      "axisGapsMm": [
+        -4.724,
+        -38.3,
+        -4.65
+      ]
+    },
+    {
+      "a": "side_key_fpc",
+      "b": "main_pcb_connectors",
+      "overlapMm": 3.525,
+      "axisGapsMm": [
+        -3.525,
+        -38.3,
+        -5.75
+      ]
+    },
+    {
+      "a": "side_key_fpc",
+      "b": "main_pcb_smd",
+      "overlapMm": 4.696,
+      "axisGapsMm": [
+        -4.696,
+        -38.3,
+        -5.3
+      ]
+    },
+    {
+      "a": "side_key_fpc",
+      "b": "midframe_al_6063",
+      "overlapMm": 5.75,
+      "axisGapsMm": [
+        -7.12,
+        -38.3,
+        -5.75
+      ]
+    },
+    {
+      "a": "side_key_fpc",
+      "b": "midframe_pbt_40gf",
+      "overlapMm": 5.75,
+      "axisGapsMm": [
+        -7.12,
+        -38.3,
+        -5.75
+      ]
+    },
+    {
+      "a": "side_key_fpc",
+      "b": "midframe_inserts",
+      "overlapMm": 4.375,
+      "axisGapsMm": [
+        -4.375,
+        -38.3,
+        -5.7
+      ]
+    },
+    {
+      "a": "side_key_fpc",
+      "b": "enclosure_covers",
+      "overlapMm": 5.35,
+      "axisGapsMm": [
+        -7.12,
+        -38.3,
+        -5.35
+      ]
+    },
+    {
+      "a": "side_key_fpc",
+      "b": "internal_brackets",
+      "overlapMm": 5.75,
+      "axisGapsMm": [
+        -7.12,
+        -38.3,
+        -5.75
+      ]
+    },
+    {
+      "a": "side_key_fpc",
+      "b": "thermal_parts",
+      "overlapMm": 5.475,
+      "axisGapsMm": [
+        -5.475,
+        -38.3,
+        -5.75
+      ]
+    },
+    {
+      "a": "side_key_fpc",
+      "b": "mechanical_keys",
+      "overlapMm": 4.45,
+      "axisGapsMm": [
+        -7.12,
+        -35,
+        -4.45
+      ]
+    },
+    {
+      "a": "als_led_flash",
+      "b": "main_pcb_bare",
+      "overlapMm": 1.2,
+      "axisGapsMm": [
+        -28.366,
+        -12.338,
+        -1.2
+      ]
+    },
+    {
+      "a": "als_led_flash",
+      "b": "main_pcb_shields",
+      "overlapMm": 4.143,
+      "axisGapsMm": [
+        -28.366,
+        -4.143,
+        -4.65
+      ]
+    },
+    {
+      "a": "als_led_flash",
+      "b": "main_pcb_connectors",
+      "overlapMm": 8.661,
+      "axisGapsMm": [
+        -28.366,
+        -12.338,
+        -8.661
+      ]
+    },
+    {
+      "a": "als_led_flash",
+      "b": "main_pcb_smd",
+      "overlapMm": 5.3,
+      "axisGapsMm": [
+        -28.366,
+        -10.216,
+        -5.3
+      ]
+    },
+    {
+      "a": "als_led_flash",
+      "b": "midframe_al_6063",
+      "overlapMm": 7.423,
+      "axisGapsMm": [
+        -28.366,
+        -12.338,
+        -7.423
+      ]
+    },
+    {
+      "a": "als_led_flash",
+      "b": "midframe_pbt_40gf",
+      "overlapMm": 8.223,
+      "axisGapsMm": [
+        -28.366,
+        -12.338,
+        -8.223
+      ]
+    },
+    {
+      "a": "als_led_flash",
+      "b": "midframe_inserts",
+      "overlapMm": 9.35,
+      "axisGapsMm": [
+        -28.366,
+        -12.338,
+        -9.35
+      ]
+    },
+    {
+      "a": "als_led_flash",
+      "b": "enclosure_covers",
+      "overlapMm": 11.7,
+      "axisGapsMm": [
+        -28.366,
+        -12.338,
+        -11.7
+      ]
+    },
+    {
+      "a": "als_led_flash",
+      "b": "internal_brackets",
+      "overlapMm": 9.75,
+      "axisGapsMm": [
+        -28.366,
+        -12.338,
+        -9.75
+      ]
+    },
+    {
+      "a": "als_led_flash",
+      "b": "thermal_parts",
+      "overlapMm": 7.572,
+      "axisGapsMm": [
+        -28.366,
+        -7.572,
+        -10
+      ]
+    },
+    {
+      "a": "als_led_flash",
+      "b": "seals_meshes_optics",
+      "overlapMm": 8.61,
+      "axisGapsMm": [
+        -28.366,
+        -12.338,
+        -8.61
+      ]
+    },
+    {
+      "a": "main_pcb_bare",
+      "b": "main_pcb_shields",
+      "overlapMm": 1.2,
+      "axisGapsMm": [
+        -65.314,
+        -55.442,
+        -1.2
+      ]
+    },
+    {
+      "a": "main_pcb_bare",
+      "b": "main_pcb_connectors",
+      "overlapMm": 1.2,
+      "axisGapsMm": [
+        -62.968,
+        -74.3,
+        -1.2
+      ]
+    },
+    {
+      "a": "main_pcb_bare",
+      "b": "main_pcb_smd",
+      "overlapMm": 1.2,
+      "axisGapsMm": [
+        -64.216,
+        -69.608,
+        -1.2
+      ]
+    },
+    {
+      "a": "main_pcb_bare",
+      "b": "midframe_al_6063",
+      "overlapMm": 1.2,
+      "axisGapsMm": [
+        -65.6,
+        -74.3,
+        -1.2
+      ]
+    },
+    {
+      "a": "main_pcb_bare",
+      "b": "midframe_pbt_40gf",
+      "overlapMm": 1.2,
+      "axisGapsMm": [
+        -65.6,
+        -74.3,
+        -1.2
+      ]
+    },
+    {
+      "a": "main_pcb_bare",
+      "b": "midframe_inserts",
+      "overlapMm": 1.2,
+      "axisGapsMm": [
+        -65.05,
+        -73.808,
+        -1.2
+      ]
+    },
+    {
+      "a": "main_pcb_bare",
+      "b": "enclosure_covers",
+      "overlapMm": 1.2,
+      "axisGapsMm": [
+        -65.6,
+        -74.3,
+        -1.2
+      ]
+    },
+    {
+      "a": "main_pcb_bare",
+      "b": "internal_brackets",
+      "overlapMm": 1.2,
+      "axisGapsMm": [
+        -65.6,
+        -73.698,
+        -1.2
+      ]
+    },
+    {
+      "a": "main_pcb_bare",
+      "b": "thermal_parts",
+      "overlapMm": 1.2,
+      "axisGapsMm": [
+        -65.6,
+        -67.364,
+        -1.2
+      ]
+    },
+    {
+      "a": "main_pcb_bare",
+      "b": "mechanical_keys",
+      "overlapMm": 1.2,
+      "axisGapsMm": [
+        -65.6,
+        -35,
+        -1.2
+      ]
+    },
+    {
+      "a": "main_pcb_bare",
+      "b": "seals_meshes_optics",
+      "overlapMm": 1.2,
+      "axisGapsMm": [
+        -59.483,
+        -74.3,
+        -1.2
+      ]
+    },
+    {
+      "a": "main_pcb_shields",
+      "b": "main_pcb_connectors",
+      "overlapMm": 4.65,
+      "axisGapsMm": [
+        -62.968,
+        -55.442,
+        -4.65
+      ]
+    },
+    {
+      "a": "main_pcb_shields",
+      "b": "main_pcb_smd",
+      "overlapMm": 4.65,
+      "axisGapsMm": [
+        -64.216,
+        -55.442,
+        -4.65
+      ]
+    },
+    {
+      "a": "main_pcb_shields",
+      "b": "midframe_al_6063",
+      "overlapMm": 4.65,
+      "axisGapsMm": [
+        -65.314,
+        -55.442,
+        -4.65
+      ]
+    },
+    {
+      "a": "main_pcb_shields",
+      "b": "midframe_pbt_40gf",
+      "overlapMm": 4.65,
+      "axisGapsMm": [
+        -65.314,
+        -55.442,
+        -4.65
+      ]
+    },
+    {
+      "a": "main_pcb_shields",
+      "b": "midframe_inserts",
+      "overlapMm": 4.65,
+      "axisGapsMm": [
+        -64.965,
+        -55.442,
+        -4.65
+      ]
+    },
+    {
+      "a": "main_pcb_shields",
+      "b": "enclosure_covers",
+      "overlapMm": 4.65,
+      "axisGapsMm": [
+        -65.314,
+        -55.442,
+        -4.65
+      ]
+    },
+    {
+      "a": "main_pcb_shields",
+      "b": "internal_brackets",
+      "overlapMm": 4.65,
+      "axisGapsMm": [
+        -65.314,
+        -55.442,
+        -4.65
+      ]
+    },
+    {
+      "a": "main_pcb_shields",
+      "b": "thermal_parts",
+      "overlapMm": 4.65,
+      "axisGapsMm": [
+        -65.314,
+        -55.442,
+        -4.65
+      ]
+    },
+    {
+      "a": "main_pcb_shields",
+      "b": "mechanical_keys",
+      "overlapMm": 3.777,
+      "axisGapsMm": [
+        -65.314,
+        -35,
+        -3.777
+      ]
+    },
+    {
+      "a": "main_pcb_shields",
+      "b": "seals_meshes_optics",
+      "overlapMm": 4.65,
+      "axisGapsMm": [
+        -59.483,
+        -55.442,
+        -4.65
+      ]
+    },
+    {
+      "a": "main_pcb_connectors",
+      "b": "main_pcb_smd",
+      "overlapMm": 5.3,
+      "axisGapsMm": [
+        -62.968,
+        -69.608,
+        -5.3
+      ]
+    },
+    {
+      "a": "main_pcb_connectors",
+      "b": "midframe_al_6063",
+      "overlapMm": 6.011,
+      "axisGapsMm": [
+        -62.968,
+        -78.116,
+        -6.011
+      ]
+    },
+    {
+      "a": "main_pcb_connectors",
+      "b": "midframe_pbt_40gf",
+      "overlapMm": 6.811,
+      "axisGapsMm": [
+        -62.968,
+        -78.116,
+        -6.811
+      ]
+    },
+    {
+      "a": "main_pcb_connectors",
+      "b": "midframe_inserts",
+      "overlapMm": 8.4,
+      "axisGapsMm": [
+        -62.968,
+        -76.274,
+        -8.4
+      ]
+    },
+    {
+      "a": "main_pcb_connectors",
+      "b": "battery_pack",
+      "overlapMm": 1.142,
+      "axisGapsMm": [
+        -60,
+        -1.142,
+        -8.05
+      ]
+    },
+    {
+      "a": "main_pcb_connectors",
+      "b": "enclosure_covers",
+      "overlapMm": 8.05,
+      "axisGapsMm": [
+        -62.968,
+        -78.116,
+        -8.05
+      ]
+    },
+    {
+      "a": "main_pcb_connectors",
+      "b": "internal_brackets",
+      "overlapMm": 8.45,
+      "axisGapsMm": [
+        -62.968,
+        -73.698,
+        -8.45
+      ]
+    },
+    {
+      "a": "main_pcb_connectors",
+      "b": "thermal_parts",
+      "overlapMm": 8.661,
+      "axisGapsMm": [
+        -62.968,
+        -69.83,
+        -8.661
+      ]
+    },
+    {
+      "a": "main_pcb_connectors",
+      "b": "mechanical_keys",
+      "overlapMm": 5.83,
+      "axisGapsMm": [
+        -62.968,
+        -35,
+        -5.83
+      ]
+    },
+    {
+      "a": "main_pcb_connectors",
+      "b": "seals_meshes_optics",
+      "overlapMm": 7.198,
+      "axisGapsMm": [
+        -59.436,
+        -77.42,
+        -7.198
+      ]
+    },
+    {
+      "a": "usb_subboard_bare",
+      "b": "usb_subboard_components",
+      "overlapMm": 0.88,
+      "axisGapsMm": [
+        -65.183,
+        -13.139,
+        -0.88
+      ]
+    },
+    {
+      "a": "usb_subboard_bare",
+      "b": "midframe_al_6063",
+      "overlapMm": 0.88,
+      "axisGapsMm": [
+        -69.442,
+        -14.375,
+        -0.88
+      ]
+    },
+    {
+      "a": "usb_subboard_bare",
+      "b": "midframe_pbt_40gf",
+      "overlapMm": 0.88,
+      "axisGapsMm": [
+        -69.442,
+        -14.375,
+        -0.88
+      ]
+    },
+    {
+      "a": "usb_subboard_bare",
+      "b": "midframe_inserts",
+      "overlapMm": 0.88,
+      "axisGapsMm": [
+        -67.692,
+        -13.75,
+        -0.88
+      ]
+    },
+    {
+      "a": "usb_subboard_bare",
+      "b": "enclosure_covers",
+      "overlapMm": 0.88,
+      "axisGapsMm": [
+        -69.442,
+        -14.375,
+        -0.88
+      ]
+    },
+    {
+      "a": "usb_subboard_bare",
+      "b": "thermal_parts",
+      "overlapMm": 0.88,
+      "axisGapsMm": [
+        -66.7,
+        -4.3,
+        -0.88
+      ]
+    },
+    {
+      "a": "usb_subboard_bare",
+      "b": "seals_meshes_optics",
+      "overlapMm": 0.88,
+      "axisGapsMm": [
+        -59.483,
+        -14.375,
+        -0.88
+      ]
+    },
+    {
+      "a": "usb_subboard_components",
+      "b": "midframe_al_6063",
+      "overlapMm": 3.261,
+      "axisGapsMm": [
+        -65.183,
+        -15.443,
+        -3.261
+      ]
+    },
+    {
+      "a": "usb_subboard_components",
+      "b": "midframe_pbt_40gf",
+      "overlapMm": 3.261,
+      "axisGapsMm": [
+        -65.183,
+        -15.443,
+        -3.261
+      ]
+    },
+    {
+      "a": "usb_subboard_components",
+      "b": "midframe_inserts",
+      "overlapMm": 2.78,
+      "axisGapsMm": [
+        -65.183,
+        -15.443,
+        -2.78
+      ]
+    },
+    {
+      "a": "usb_subboard_components",
+      "b": "battery_pack",
+      "overlapMm": 1.182,
+      "axisGapsMm": [
+        -59.807,
+        -1.182,
+        -2.43
+      ]
+    },
+    {
+      "a": "usb_subboard_components",
+      "b": "enclosure_covers",
+      "overlapMm": 2.43,
+      "axisGapsMm": [
+        -65.183,
+        -15.443,
+        -2.43
+      ]
+    },
+    {
+      "a": "usb_subboard_components",
+      "b": "thermal_parts",
+      "overlapMm": 3.261,
+      "axisGapsMm": [
+        -63.157,
+        -6.604,
+        -3.261
+      ]
+    },
+    {
+      "a": "usb_subboard_components",
+      "b": "seals_meshes_optics",
+      "overlapMm": 3.261,
+      "axisGapsMm": [
+        -59.483,
+        -15.443,
+        -3.261
+      ]
+    },
+    {
+      "a": "main_pcb_smd",
+      "b": "midframe_al_6063",
+      "overlapMm": 5.3,
+      "axisGapsMm": [
+        -64.216,
+        -69.608,
+        -5.3
+      ]
+    },
+    {
+      "a": "main_pcb_smd",
+      "b": "midframe_pbt_40gf",
+      "overlapMm": 5.3,
+      "axisGapsMm": [
+        -64.216,
+        -69.608,
+        -5.3
+      ]
+    },
+    {
+      "a": "main_pcb_smd",
+      "b": "midframe_inserts",
+      "overlapMm": 5.3,
+      "axisGapsMm": [
+        -63.895,
+        -69.608,
+        -5.3
+      ]
+    },
+    {
+      "a": "main_pcb_smd",
+      "b": "enclosure_covers",
+      "overlapMm": 5.127,
+      "axisGapsMm": [
+        -64.216,
+        -69.608,
+        -5.127
+      ]
+    },
+    {
+      "a": "main_pcb_smd",
+      "b": "internal_brackets",
+      "overlapMm": 5.3,
+      "axisGapsMm": [
+        -64.216,
+        -69.608,
+        -5.3
+      ]
+    },
+    {
+      "a": "main_pcb_smd",
+      "b": "thermal_parts",
+      "overlapMm": 5.3,
+      "axisGapsMm": [
+        -64.216,
+        -66.964,
+        -5.3
+      ]
+    },
+    {
+      "a": "main_pcb_smd",
+      "b": "mechanical_keys",
+      "overlapMm": 4.227,
+      "axisGapsMm": [
+        -64.216,
+        -35,
+        -4.227
+      ]
+    },
+    {
+      "a": "main_pcb_smd",
+      "b": "seals_meshes_optics",
+      "overlapMm": 5.3,
+      "axisGapsMm": [
+        -59.483,
+        -69.608,
+        -5.3
+      ]
+    },
+    {
+      "a": "midframe_al_6063",
+      "b": "midframe_pbt_40gf",
+      "overlapMm": 8.7,
+      "axisGapsMm": [
+        -75.1,
+        -153,
+        -8.7
+      ]
+    },
+    {
+      "a": "midframe_al_6063",
+      "b": "midframe_inserts",
+      "overlapMm": 5.75,
+      "axisGapsMm": [
+        -67.9,
+        -147.004,
+        -5.75
+      ]
+    },
+    {
+      "a": "midframe_al_6063",
+      "b": "battery_pack",
+      "overlapMm": 5.4,
+      "axisGapsMm": [
+        -60,
+        -57,
+        -5.4
+      ]
+    },
+    {
+      "a": "midframe_al_6063",
+      "b": "enclosure_covers",
+      "overlapMm": 5.4,
+      "axisGapsMm": [
+        -74.9,
+        -152.8,
+        -5.4
+      ]
+    },
+    {
+      "a": "midframe_al_6063",
+      "b": "internal_brackets",
+      "overlapMm": 5.8,
+      "axisGapsMm": [
+        -70.251,
+        -73.698,
+        -5.8
+      ]
+    },
+    {
+      "a": "midframe_al_6063",
+      "b": "thermal_parts",
+      "overlapMm": 6.9,
+      "axisGapsMm": [
+        -66.7,
+        -131.11,
+        -6.9
+      ]
+    },
+    {
+      "a": "midframe_al_6063",
+      "b": "mechanical_keys",
+      "overlapMm": 4.5,
+      "axisGapsMm": [
+        -75.1,
+        -35,
+        -4.5
+      ]
+    },
+    {
+      "a": "midframe_al_6063",
+      "b": "seals_meshes_optics",
+      "overlapMm": 8.42,
+      "axisGapsMm": [
+        -59.483,
+        -149.327,
+        -8.42
+      ]
+    },
+    {
+      "a": "midframe_pbt_40gf",
+      "b": "midframe_inserts",
+      "overlapMm": 6.55,
+      "axisGapsMm": [
+        -67.9,
+        -147.004,
+        -6.55
+      ]
+    },
+    {
+      "a": "midframe_pbt_40gf",
+      "b": "battery_pack",
+      "overlapMm": 6.2,
+      "axisGapsMm": [
+        -60,
+        -57,
+        -6.2
+      ]
+    },
+    {
+      "a": "midframe_pbt_40gf",
+      "b": "enclosure_covers",
+      "overlapMm": 6.2,
+      "axisGapsMm": [
+        -74.9,
+        -152.8,
+        -6.2
+      ]
+    },
+    {
+      "a": "midframe_pbt_40gf",
+      "b": "internal_brackets",
+      "overlapMm": 6.6,
+      "axisGapsMm": [
+        -70.251,
+        -73.698,
+        -6.6
+      ]
+    },
+    {
+      "a": "midframe_pbt_40gf",
+      "b": "thermal_parts",
+      "overlapMm": 7.7,
+      "axisGapsMm": [
+        -66.7,
+        -131.11,
+        -7.7
+      ]
+    },
+    {
+      "a": "midframe_pbt_40gf",
+      "b": "mechanical_keys",
+      "overlapMm": 5.3,
+      "axisGapsMm": [
+        -75.1,
+        -35,
+        -5.3
+      ]
+    },
+    {
+      "a": "midframe_pbt_40gf",
+      "b": "seals_meshes_optics",
+      "overlapMm": 9.22,
+      "axisGapsMm": [
+        -59.483,
+        -149.327,
+        -9.22
+      ]
+    },
+    {
+      "a": "midframe_inserts",
+      "b": "battery_pack",
+      "overlapMm": 9,
+      "axisGapsMm": [
+        -60,
+        -57,
+        -9
+      ]
+    },
+    {
+      "a": "midframe_inserts",
+      "b": "enclosure_covers",
+      "overlapMm": 9,
+      "axisGapsMm": [
+        -67.9,
+        -147.004,
+        -9
+      ]
+    },
+    {
+      "a": "midframe_inserts",
+      "b": "internal_brackets",
+      "overlapMm": 9.35,
+      "axisGapsMm": [
+        -66.251,
+        -73.698,
+        -9.35
+      ]
+    },
+    {
+      "a": "midframe_inserts",
+      "b": "thermal_parts",
+      "overlapMm": 8.85,
+      "axisGapsMm": [
+        -65.6,
+        -131.11,
+        -8.85
+      ]
+    },
+    {
+      "a": "midframe_inserts",
+      "b": "mechanical_keys",
+      "overlapMm": 5.83,
+      "axisGapsMm": [
+        -67.9,
+        -35,
+        -5.83
+      ]
+    },
+    {
+      "a": "midframe_inserts",
+      "b": "seals_meshes_optics",
+      "overlapMm": 6.937,
+      "axisGapsMm": [
+        -59.483,
+        -147.004,
+        -6.937
+      ]
+    },
+    {
+      "a": "battery_pack",
+      "b": "enclosure_covers",
+      "overlapMm": 10.7,
+      "axisGapsMm": [
+        -60,
+        -57,
+        -10.7
+      ]
+    },
+    {
+      "a": "battery_pack",
+      "b": "thermal_parts",
+      "overlapMm": 8.5,
+      "axisGapsMm": [
+        -60,
+        -57,
+        -8.5
+      ]
+    },
+    {
+      "a": "battery_pack",
+      "b": "seals_meshes_optics",
+      "overlapMm": 6.587,
+      "axisGapsMm": [
+        -57.868,
+        -57,
+        -6.587
+      ]
+    },
+    {
+      "a": "enclosure_covers",
+      "b": "internal_brackets",
+      "overlapMm": 9.35,
+      "axisGapsMm": [
+        -70.251,
+        -73.698,
+        -9.35
+      ]
+    },
+    {
+      "a": "enclosure_covers",
+      "b": "thermal_parts",
+      "overlapMm": 8.5,
+      "axisGapsMm": [
+        -66.7,
+        -131.11,
+        -8.5
+      ]
+    },
+    {
+      "a": "enclosure_covers",
+      "b": "mechanical_keys",
+      "overlapMm": 5.83,
+      "axisGapsMm": [
+        -74.9,
+        -35,
+        -5.83
+      ]
+    },
+    {
+      "a": "enclosure_covers",
+      "b": "seals_meshes_optics",
+      "overlapMm": 6.587,
+      "axisGapsMm": [
+        -59.483,
+        -149.327,
+        -6.587
+      ]
+    },
+    {
+      "a": "internal_brackets",
+      "b": "thermal_parts",
+      "overlapMm": 8.9,
+      "axisGapsMm": [
+        -66.7,
+        -67.343,
+        -8.9
+      ]
+    },
+    {
+      "a": "internal_brackets",
+      "b": "mechanical_keys",
+      "overlapMm": 5.83,
+      "axisGapsMm": [
+        -70.251,
+        -35,
+        -5.83
+      ]
+    },
+    {
+      "a": "internal_brackets",
+      "b": "seals_meshes_optics",
+      "overlapMm": 6.987,
+      "axisGapsMm": [
+        -59.483,
+        -73.698,
+        -6.987
+      ]
+    },
+    {
+      "a": "thermal_parts",
+      "b": "mechanical_keys",
+      "overlapMm": 5.83,
+      "axisGapsMm": [
+        -66.7,
+        -35,
+        -5.83
+      ]
+    },
+    {
+      "a": "thermal_parts",
+      "b": "seals_meshes_optics",
+      "overlapMm": 8.087,
+      "axisGapsMm": [
+        -59.483,
+        -131.11,
+        -8.087
+      ]
+    },
+    {
+      "a": "mechanical_keys",
+      "b": "seals_meshes_optics",
+      "overlapMm": 5.687,
+      "axisGapsMm": [
+        -59.483,
+        -35,
+        -5.687
+      ]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "G1-non-overlap-global",
+      "group": "G1_global_non_overlap",
+      "type": "global_non_overlap",
+      "hard": true,
+      "source": "main_pcb_bare",
+      "target": "battery_pack",
+      "params": {
+        "minGapMm": 0.18,
+        "scope": "all_31_components",
+        "exemptedOverlapPairsCount": 267
+      },
+      "measuredStepGapMm": 1.324,
+      "measuredOverlapMm": 0,
+      "description": "除明确标定为结构嵌套、孔位穿出、插件插接或同一装配大包络的豁免配对外，所有实体与 Keepout 禁布区之间必须满足 >= 0.18 mm 安全净距。"
+    },
+    {
+      "id": "G2-midframe-pbt-molding",
+      "group": "G2_chassis_envelope",
+      "type": "co_molded_envelope",
+      "hard": true,
+      "source": "midframe_al_6063",
+      "target": "midframe_pbt_40gf",
+      "params": {
+        "zRangeStepMm": [
+          -1.7,
+          7.8
+        ]
+      },
+      "measuredStepGapMm": -8.7,
+      "measuredOverlapMm": 8.7,
+      "axisGapsMm": [
+        -75.1,
+        -153,
+        -8.7
+      ],
+      "centerDeltaMm": [
+        0,
+        0,
+        0.4
+      ],
+      "description": "5 段 6063-T6 铝合金中框嵌入 PBT-40GF 纳米注塑骨架内，共同构成整机刚性外廓 (-37.55..37.55 × -78..75 mm)。"
+    },
+    {
+      "id": "G2-display-in-midframe",
+      "group": "G2_chassis_envelope",
+      "type": "mount_z",
+      "hard": true,
+      "source": "display_lcm",
+      "target": "midframe_al_6063",
+      "params": {
+        "axis": "z",
+        "anchor": "front_step",
+        "zStepRangeMm": [
+          4.05,
+          8.3
+        ]
+      },
+      "measuredStepGapMm": -3.75,
+      "measuredOverlapMm": 3.75,
+      "axisGapsMm": [
+        -69.9,
+        -147.72,
+        -3.75
+      ],
+      "centerDeltaMm": [
+        0,
+        0,
+        2.725
+      ],
+      "description": "显示总成 (69.9×147.72×4.25 mm) 坐落在中框正面台阶面 (+Z 端至 8.30 mm)，外框四边由中框侧壁包覆。"
+    },
+    {
+      "id": "G2-rear-cover-mating",
+      "group": "G2_chassis_envelope",
+      "type": "envelope_rear",
+      "hard": true,
+      "source": "enclosure_covers",
+      "target": "midframe_pbt_40gf",
+      "sourcePart": "LIBREM5_BATTERY_COVER",
+      "params": {
+        "rearOuterZStepMm": -7.2,
+        "targetTotalThicknessMm": 15.5
+      },
+      "measuredStepGapMm": -0.65,
+      "measuredOverlapMm": 0.65,
+      "axisGapsMm": [
+        -74.9,
+        -152.8,
+        -0.65
+      ],
+      "centerDeltaMm": [
+        0,
+        0,
+        -7.175
+      ],
+      "description": "电池后盖从背面 (Z=-7.20 mm) 扣合中框底面，与显示正面 (Z=8.30 mm) 共同限定整机名义 15.5 mm 空间包络。"
+    },
+    {
+      "id": "G3-frontcam-display-bore",
+      "group": "G3_aperture_and_datum",
+      "type": "coaxial_align",
+      "hard": true,
+      "source": "front_camera",
+      "target": "display_lcm",
+      "params": {
+        "axis": "xy_z_step",
+        "xyTolMm": 0.2,
+        "zTolMm": 0.22
+      },
+      "measuredStepGapMm": -3.25,
+      "measuredOverlapMm": 3.25,
+      "axisGapsMm": [
+        -7.3,
+        -14.737,
+        -3.25
+      ],
+      "centerDeltaMm": [
+        18.022,
+        66.589,
+        -0.964
+      ],
+      "description": "前摄镜头凸台 (Z=3.123..7.30) 插入显示总成开孔台阶面，需严格保持光轴同轴与 Z 向贴合。"
+    },
+    {
+      "id": "G3-rearcam-lens-window",
+      "group": "G3_aperture_and_datum",
+      "type": "coaxial_align",
+      "hard": true,
+      "source": "rear_camera",
+      "target": "enclosure_covers",
+      "targetPart": "LIBREM5_CA_LENS",
+      "params": {
+        "axis": "xy_z_back",
+        "xyTolMm": 0.2,
+        "zTolMm": 0.45
+      },
+      "measuredStepGapMm": 0.98,
+      "measuredOverlapMm": 0,
+      "axisGapsMm": [
+        -7.05,
+        0,
+        0.98
+      ],
+      "centerDeltaMm": [
+        0.625,
+        0,
+        4.778
+      ],
+      "description": "后摄镜头从后壳方向对准后摄保护镜片 (LIBREM5_CA_LENS, X=8.6..15.6, Y=61.5, Z=-7.1..-6.1)。"
+    },
+    {
+      "id": "G3-earpiece-mesh-display",
+      "group": "G3_aperture_and_datum",
+      "type": "acoustic_stack",
+      "hard": true,
+      "source": "earpiece",
+      "target": "seals_meshes_optics",
+      "targetPart": "LIBREM5_REC_NET",
+      "params": {
+        "axis": "z",
+        "alignAxis": "xy"
+      },
+      "measuredStepGapMm": 2.177,
+      "measuredOverlapMm": 0,
+      "axisGapsMm": [
+        -8.5,
+        -3.3,
+        2.177
+      ],
+      "centerDeltaMm": [
+        0,
+        0.191,
+        -3.597
+      ],
+      "description": "顶部听筒 (REC_SB_0612, X=-6..6, Y=65.96..71.96) 上表面紧贴听筒防尘网 (LIBREM5_REC_NET) 并对准屏幕顶部出音槽。"
+    },
+    {
+      "id": "G3-als-led-optics",
+      "group": "G3_aperture_and_datum",
+      "type": "optical_align",
+      "hard": true,
+      "source": "als_led_flash",
+      "target": "seals_meshes_optics",
+      "sourcePart": "LIBREM5_H5_LENS",
+      "targetPart": "LIBREM5_LIGHT_PERCEPTION_SET",
+      "params": {
+        "xyTolMm": 0.25
+      },
+      "measuredStepGapMm": -0.963,
+      "measuredOverlapMm": 0.963,
+      "axisGapsMm": [
+        -4.34,
+        -2.35,
+        -0.963
+      ],
+      "centerDeltaMm": [
+        0,
+        -0.45,
+        -1.842
+      ],
+      "description": "顶部环境光/接近传感器与遮光硅胶导光组件 (LIBREM5_LIGHT_PERCEPTION_SET) 同轴对位，LED 状态灯对准导光柱。"
+    },
+    {
+      "id": "G3-flash-rear-window",
+      "group": "G3_aperture_and_datum",
+      "type": "optical_align",
+      "hard": true,
+      "source": "als_led_flash",
+      "target": "enclosure_covers",
+      "sourcePart": "LIBREM5_FLASH_LAMP",
+      "targetPart": "LIBREM5_BATTERY_COVER",
+      "params": {
+        "zBackMm": -7.2
+      },
+      "measuredStepGapMm": -2.9,
+      "measuredOverlapMm": 2.9,
+      "axisGapsMm": [
+        -8.018,
+        -7.2,
+        -2.9
+      ],
+      "centerDeltaMm": [
+        0,
+        63.038,
+        -1.625
+      ],
+      "description": "闪光灯灯罩 (LIBREM5_FLASH_LAMP, Z=-7.2..-4.3) 外表面与电池后盖开孔齐平。"
+    },
+    {
+      "id": "G3-speaker-acoustic-seal",
+      "group": "G3_aperture_and_datum",
+      "type": "acoustic_stack",
+      "hard": true,
+      "source": "speaker_box",
+      "target": "seals_meshes_optics",
+      "targetPart": "LIBREM5_SP_GUIJIAO",
+      "params": {
+        "sealCompressionMm": 0.2
+      },
+      "measuredStepGapMm": -2.334,
+      "measuredOverlapMm": 2.334,
+      "axisGapsMm": [
+        -7.2,
+        -2.334,
+        -5.3
+      ],
+      "centerDeltaMm": [
+        13.85,
+        6.001,
+        -1.585
+      ],
+      "description": "底部扬声器音腔侧出音口通过硅胶密封圈 (LIBREM5_SP_GUIJIAO) 与防尘网 (LIBREM5_SP_NET) 密封耦合至底框出音孔。"
+    },
+    {
+      "id": "G3-usbc-bottom-aperture",
+      "group": "G3_aperture_and_datum",
+      "type": "aperture_align",
+      "hard": true,
+      "source": "usb_c_port",
+      "target": "midframe_al_6063",
+      "params": {
+        "xCenterMm": -0.02,
+        "yEdgeMm": -76.44,
+        "xyTolMm": 0.25
+      },
+      "measuredStepGapMm": -3.16,
+      "measuredOverlapMm": 3.16,
+      "axisGapsMm": [
+        -11.34,
+        -8.101,
+        -3.16
+      ],
+      "centerDeltaMm": [
+        -0.02,
+        -70.89,
+        -0.88
+      ],
+      "description": "Type-C 母座居中对齐中框底边开口 (-5.69..5.65 mm)，前端面贴合底框外沿，后侧需预留内部走线与结构余量。"
+    },
+    {
+      "id": "G3-audio-jack-top-aperture",
+      "group": "G3_aperture_and_datum",
+      "type": "aperture_align",
+      "hard": true,
+      "source": "audio_jack_35mm",
+      "target": "midframe_al_6063",
+      "params": {
+        "yTopMm": 73.681,
+        "keepoutInsertMm": 14
+      },
+      "measuredStepGapMm": -3.1,
+      "measuredOverlapMm": 3.1,
+      "axisGapsMm": [
+        -8.3,
+        -4.433,
+        -3.1
+      ],
+      "centerDeltaMm": [
+        -18.502,
+        72.965,
+        -0.326
+      ],
+      "description": "3.5mm 耳机座对准机身顶边左上方开口 (X=-22.65..-14.35, Y=69.25..73.68)，顶面与中框顶壁开孔对齐。"
+    },
+    {
+      "id": "G3-kill-switches-keys",
+      "group": "G3_aperture_and_datum",
+      "type": "mechanical_linkage",
+      "hard": true,
+      "source": "kill_switches",
+      "target": "mechanical_keys",
+      "targetPart": "LIBREM5_OF_KEY_TAKING_SOLID_1",
+      "params": {
+        "side": "-X",
+        "slideStrokeMm": 2
+      },
+      "measuredStepGapMm": -0.947,
+      "measuredOverlapMm": 0.947,
+      "axisGapsMm": [
+        -0.947,
+        -7.9,
+        -1.755
+      ],
+      "centerDeltaMm": [
+        4.078,
+        10.853,
+        -0.725
+      ],
+      "description": "3 颗硬件隐私拨动开关位于主板左侧 (-33.3..-29.0 mm)，与 POM 导轨和 3 个外露拨动键帽一一对应联动。"
+    },
+    {
+      "id": "G3-side-keys-fpc",
+      "group": "G3_aperture_and_datum",
+      "type": "mechanical_linkage",
+      "hard": true,
+      "source": "side_key_fpc",
+      "target": "mechanical_keys",
+      "targetPart": "GUOQ21B49D24VGNU_1",
+      "params": {
+        "side": "+X",
+        "fpcMaxOffsetMm": 1
+      },
+      "measuredStepGapMm": 0.555,
+      "measuredOverlapMm": 0,
+      "axisGapsMm": [
+        0.555,
+        -9.2,
+        -2.6
+      ],
+      "centerDeltaMm": [
+        -5.565,
+        -12.9,
+        -0.275
+      ],
+      "description": "右侧音量/电源按键与导电胶 (GUOQ21B49D24VGNU) 顶触侧键 FPC (LIBREM5_SK_FPC) 上的锅仔片，并扣合在右侧支架。"
+    },
+    {
+      "id": "G3-sim-tray-ejection",
+      "group": "G3_aperture_and_datum",
+      "type": "aperture_align",
+      "hard": true,
+      "source": "sim_sd_assembly",
+      "target": "midframe_al_6063",
+      "sourcePart": "LIBREM5_KAMAO",
+      "params": {
+        "side": "-X",
+        "trayInsertAxis": "+X",
+        "keepoutClearanceMm": 20
+      },
+      "measuredStepGapMm": -3,
+      "measuredOverlapMm": 3,
+      "axisGapsMm": [
+        -5.601,
+        -19.002,
+        -3
+      ],
+      "centerDeltaMm": [
+        -34.549,
+        9.003,
+        -0.18
+      ],
+      "description": "SIM/microSD 卡托帽 (LIBREM5_KAMAO) 贴合左侧中框 (-37.35 mm) 外表面，垂直于左侧边留出抽拔行程空间。"
+    },
+    {
+      "id": "G3-mics-acoustic-path",
+      "group": "G3_aperture_and_datum",
+      "type": "acoustic_stack",
+      "hard": true,
+      "source": "microphones",
+      "target": "seals_meshes_optics",
+      "targetPart": "LIBREM5_MAIN_MIC_SET",
+      "params": {
+        "count": 2,
+        "positions": [
+          "top_main",
+          "bottom_usb"
+        ]
+      },
+      "measuredStepGapMm": -1.96,
+      "measuredOverlapMm": 1.96,
+      "axisGapsMm": [
+        -4.009,
+        -5.009,
+        -1.96
+      ],
+      "centerDeltaMm": [
+        3.114,
+        -70.845,
+        1.764
+      ],
+      "description": "顶部与底部两颗数字麦克风分别耦合至主/副硅胶麦克风音腔密封套，不得被中框壁或电池遮挡声孔。"
+    },
+    {
+      "id": "G4-main-pcb-z-stack",
+      "group": "G4_pcb_and_electrical_mating",
+      "type": "mount_z",
+      "hard": true,
+      "source": "main_pcb_bare",
+      "target": "midframe_al_6063",
+      "params": {
+        "pcbZStepMm": [
+          1.673,
+          2.873
+        ],
+        "thicknessMm": 1.2
+      },
+      "measuredStepGapMm": -1.2,
+      "measuredOverlapMm": 1.2,
+      "axisGapsMm": [
+        -65.6,
+        -74.3,
+        -1.2
+      ],
+      "centerDeltaMm": [
+        0,
+        36.796,
+        -1.177
+      ],
+      "description": "主板裸板厚度 1.2 mm (Z_step=1.673..2.873 mm) 安装在中框腹板台阶与铜螺母柱上，作为上下两面元器件的装配基准。"
+    },
+    {
+      "id": "G4-pcb-shields-z-envelope",
+      "group": "G4_pcb_and_electrical_mating",
+      "type": "stack_height",
+      "hard": true,
+      "source": "main_pcb_shields",
+      "target": "main_pcb_bare",
+      "params": {
+        "topMaxZStepMm": 4.473,
+        "botMinZStepMm": -0.177
+      },
+      "measuredStepGapMm": -1.2,
+      "measuredOverlapMm": 1.2,
+      "axisGapsMm": [
+        -65.314,
+        -55.442,
+        -1.2
+      ],
+      "centerDeltaMm": [
+        -0.058,
+        -0.936,
+        -0.125
+      ],
+      "description": "主板正反面 7 个金属屏蔽罩及 39 个屏蔽夹贴焊于主板铜皮，其高度不得顶触显示总成 (Z>=4.05 避让区) 或后盖。"
+    },
+    {
+      "id": "G4-wifi-m2-socket",
+      "group": "G4_pcb_and_electrical_mating",
+      "type": "board_mating",
+      "hard": true,
+      "source": "wifi_m2_2230",
+      "target": "main_pcb_connectors",
+      "targetPart": "NGFF_H48_B_1",
+      "params": {
+        "socketType": "M.2_2230_KeyE",
+        "maxGapMm": 0.5
+      },
+      "measuredStepGapMm": -2.175,
+      "measuredOverlapMm": 2.175,
+      "axisGapsMm": [
+        -21.851,
+        -4.281,
+        -2.175
+      ],
+      "centerDeltaMm": [
+        0.002,
+        -14.796,
+        -1.962
+      ],
+      "description": "2230 Wi-Fi/BT 卡插接于主板背面 M.2 连接器 (NGFF_H48_B_1)，卡尾螺孔锁附在铜螺母/紧固柱上。"
+    },
+    {
+      "id": "G4-modem-m2-socket",
+      "group": "G4_pcb_and_electrical_mating",
+      "type": "board_mating",
+      "hard": true,
+      "source": "modem_4g_m2",
+      "target": "main_pcb_connectors",
+      "targetPart": "APCI0103",
+      "params": {
+        "socketType": "M.2_WWAN",
+        "maxGapMm": 0.5
+      },
+      "measuredStepGapMm": -1.648,
+      "measuredOverlapMm": 1.648,
+      "axisGapsMm": [
+        -21.85,
+        -4.281,
+        -1.648
+      ],
+      "centerDeltaMm": [
+        -0.004,
+        20.799,
+        -2.339
+      ],
+      "description": "4G 基带模块插接于主板背面 APCI0103 M.2 座，四周留出同轴射频线与散热压盖空间。"
+    },
+    {
+      "id": "G4-battery-pcm-connector",
+      "group": "G4_pcb_and_electrical_mating",
+      "type": "max_gap",
+      "hard": true,
+      "source": "battery_pack",
+      "target": "main_pcb_connectors",
+      "sourcePart": "PCB_10",
+      "targetPart": "BA32-111203-01",
+      "params": {
+        "maxGapMm": 4
+      },
+      "measuredStepGapMm": -0.842,
+      "measuredOverlapMm": 0.842,
+      "axisGapsMm": [
+        -10.4,
+        -0.842,
+        -3.2
+      ],
+      "centerDeltaMm": [
+        -0.003,
+        -3.695,
+        -2.8
+      ],
+      "description": "电池保护板 (PCB_10, Y=-4.8..-3.5) 需紧邻主板底边缘的电池连接器 (BA32-111203-01, Y=-4.3..3.5)，确保可插拔且无干涉。"
+    },
+    {
+      "id": "G4-frontcam-btb-reach",
+      "group": "G4_pcb_and_electrical_mating",
+      "type": "max_gap",
+      "hard": true,
+      "source": "front_camera",
+      "target": "main_pcb_connectors",
+      "targetPart": "OK-06F024-04",
+      "params": {
+        "maxGapMm": 3
+      },
+      "measuredStepGapMm": -0.7,
+      "measuredOverlapMm": 0.7,
+      "axisGapsMm": [
+        -7.3,
+        -3.56,
+        -0.7
+      ],
+      "centerDeltaMm": [
+        0,
+        5.716,
+        1.864
+      ],
+      "description": "前置摄像头 FPC 尾部 (Y≈57.6) 就近扣合主板正面的 OK-06F024-04 (24pin BTB 座)。"
+    },
+    {
+      "id": "G4-rearcam-btb-reach",
+      "group": "G4_pcb_and_electrical_mating",
+      "type": "max_gap",
+      "hard": true,
+      "source": "rear_camera",
+      "target": "main_pcb_connectors",
+      "targetPart": "OK-06F034-04_0",
+      "params": {
+        "maxGapMm": 3
+      },
+      "measuredStepGapMm": -0.7,
+      "measuredOverlapMm": 0.7,
+      "axisGapsMm": [
+        -3.62,
+        -9.3,
+        -0.7
+      ],
+      "centerDeltaMm": [
+        -12.375,
+        0,
+        -3.072
+      ],
+      "description": "后置摄像头 FPC 就近扣合主板背面的 OK-06F034-04_0 (34pin BTB 座)。"
+    },
+    {
+      "id": "G4-lcm-btb-reach",
+      "group": "G4_pcb_and_electrical_mating",
+      "type": "max_gap",
+      "hard": true,
+      "source": "display_lcm",
+      "target": "main_pcb_connectors",
+      "sourcePart": "LIBREM5_LCM",
+      "targetPart": "OK-06F034-04",
+      "params": {
+        "maxGapMm": 2
+      },
+      "measuredStepGapMm": 0.578,
+      "measuredOverlapMm": 0,
+      "axisGapsMm": [
+        -9.3,
+        -3.62,
+        0.578
+      ],
+      "centerDeltaMm": [
+        0,
+        0,
+        1.303
+      ],
+      "description": "显示总成 FPC 扣合板对板公/母座 (LIBREM5_LCM <-> OK-06F034-04 / 06M034)。"
+    },
+    {
+      "id": "G4-usb-subboard-usbc-mount",
+      "group": "G4_pcb_and_electrical_mating",
+      "type": "board_mating",
+      "hard": true,
+      "source": "usb_c_port",
+      "target": "usb_subboard_bare",
+      "params": {
+        "solderMount": true
+      },
+      "measuredStepGapMm": -0.75,
+      "measuredOverlapMm": 0.75,
+      "axisGapsMm": [
+        -11.34,
+        -7.335,
+        -0.75
+      ],
+      "centerDeltaMm": [
+        0.701,
+        -3.903,
+        -1.27
+      ],
+      "description": "Type-C 母座沉板焊接在底部 USB 副板 (LIBREM5_USBBOARD_V106) 上，受副板位置与厚度共同约束。"
+    },
+    {
+      "id": "G4-main-to-subboard-fpc-link",
+      "group": "G4_pcb_and_electrical_mating",
+      "type": "fpc_corridor",
+      "hard": false,
+      "source": "main_pcb_connectors",
+      "target": "usb_subboard_components",
+      "sourcePart": "24_5857_040_201_829",
+      "targetPart": "24_5857_040_201_829_0",
+      "params": {
+        "corridorSide": "+X",
+        "note": "Cross-battery FPC bridge between main PCB and USB sub-board"
+      },
+      "measuredStepGapMm": 63.804,
+      "measuredOverlapMm": 0,
+      "axisGapsMm": [
+        -9.949,
+        63.8,
+        0.746
+      ],
+      "centerDeltaMm": [
+        -0.001,
+        65.7,
+        -1.407
+      ],
+      "description": "主板底部的 40pin 排线座 (X=8.1..18.0, Y=1.7..3.6) 通过跨电池区的长 FPC 连接到 USB 副板对应底座 (Y=-64.0..-62.1)。"
+    },
+    {
+      "id": "G5-battery-north-pcb-gap",
+      "group": "G5_battery_bay_autofill",
+      "type": "min_gap",
+      "hard": true,
+      "source": "battery_pack",
+      "target": "main_pcb_bare",
+      "params": {
+        "axis": "y",
+        "minGapMm": 1
+      },
+      "measuredStepGapMm": 1.324,
+      "measuredOverlapMm": 0,
+      "axisGapsMm": [
+        -60,
+        1.324,
+        -1.2
+      ],
+      "centerDeltaMm": [
+        0,
+        -66.974,
+        -3.123
+      ],
+      "description": "电池包北侧 (+Y=-3.178) 与主板南边缘 (Y=-1.854) 之间保留间距，防止电池膨胀挤压主板及电池座。"
+    },
+    {
+      "id": "G5-battery-south-speaker-gap",
+      "group": "G5_battery_bay_autofill",
+      "type": "min_gap",
+      "hard": true,
+      "source": "battery_pack",
+      "target": "speaker_box",
+      "params": {
+        "axis": "y",
+        "minGapMm": 1
+      },
+      "measuredStepGapMm": 1.522,
+      "measuredOverlapMm": 0,
+      "axisGapsMm": [
+        -60,
+        1.522,
+        -8.75
+      ],
+      "centerDeltaMm": [
+        0.25,
+        37.382,
+        -1.575
+      ],
+      "description": "电池包南侧 (-Y=-60.178) 与扬声器 BOX 北边缘 (Y=-61.700) 之间保留净距 (实测约 1.522 mm)。"
+    },
+    {
+      "id": "G5-battery-south-subboard-gap",
+      "group": "G5_battery_bay_autofill",
+      "type": "min_gap",
+      "hard": true,
+      "source": "battery_pack",
+      "target": "usb_subboard_bare",
+      "params": {
+        "axis": "y",
+        "minGapMm": 1
+      },
+      "measuredStepGapMm": 1.122,
+      "measuredOverlapMm": 0,
+      "axisGapsMm": [
+        -60,
+        1.122,
+        -0.88
+      ],
+      "centerDeltaMm": [
+        0.721,
+        36.81,
+        -4.69
+      ],
+      "description": "电池包南侧与底部 USB 副板北边缘 (Y=-61.300) 保留净距 (实测约 1.122 mm)。"
+    },
+    {
+      "id": "G5-battery-fill-envelope",
+      "group": "G5_battery_bay_autofill",
+      "type": "fill_remaining",
+      "hard": true,
+      "source": "battery_pack",
+      "target": "midframe_al_6063",
+      "params": {
+        "bayBoundsStepMm": {
+          "xRange": [
+            -30,
+            30
+          ],
+          "yRange": [
+            -60.3,
+            -2.854
+          ],
+          "zRange": [
+            -6.2,
+            4.5
+          ]
+        },
+        "actualBatteryStepMm": {
+          "min": [
+            -30,
+            -60.178,
+            -6.2
+          ],
+          "max": [
+            30,
+            -3.178,
+            4.5
+          ]
+        },
+        "sideClearanceMm": 0.5
+      },
+      "measuredStepGapMm": -5.4,
+      "measuredOverlapMm": 5.4,
+      "axisGapsMm": [
+        -60,
+        -57,
+        -5.4
+      ],
+      "centerDeltaMm": [
+        0,
+        -30.178,
+        -4.3
+      ],
+      "description": "电池仓表现为 2.5D 剩余空间自动填充区：南北受主板与扬声器/USB副板夹持，东西受铝合金中框侧壁限制，上下受后盖与屏幕/散热片限制。"
+    },
+    {
+      "id": "G6-soc-heatsink-heatpipe",
+      "group": "G6_thermal_stack_and_brackets",
+      "type": "thermal_stack",
+      "hard": true,
+      "source": "thermal_parts",
+      "target": "thermal_parts",
+      "sourcePart": "LIBREM5_FAREN_BGA621_HEATSINK_5",
+      "targetPart": "LIBREM5_D5_HP_1",
+      "params": {
+        "zOrder": [
+          "SoC(BGA)",
+          "HEATSINK_5",
+          "D5_HP_1",
+          "SANRE_SHIMO_1",
+          "LCM"
+        ]
+      },
+      "measuredStepGapMm": 0.207,
+      "measuredOverlapMm": 0,
+      "axisGapsMm": [
+        -17.001,
+        -17.001,
+        0.207
+      ],
+      "centerDeltaMm": [
+        5.381,
+        36.847,
+        -1.442
+      ],
+      "description": "主芯片 SoC 热量经 BGA 散热片 (Z=3.0..5.0) 传导至长铜热管 (D5_HP_1, Z=5.2..5.7) 及石墨均热片 (SANRE_SHIMO_1, Z=5.7..6.0)。"
+    },
+    {
+      "id": "G6-bracket-pcb-retention",
+      "group": "G6_thermal_stack_and_brackets",
+      "type": "structural_mate",
+      "hard": true,
+      "source": "internal_brackets",
+      "target": "midframe_inserts",
+      "sourcePart": "LIBREM5_BRACKET",
+      "targetPart": "LIBREM5_LUOMU_CU",
+      "params": {
+        "fastenerCount": 3
+      },
+      "measuredStepGapMm": 0,
+      "measuredOverlapMm": 0,
+      "axisGapsMm": [
+        -2.3,
+        0,
+        -3
+      ],
+      "centerDeltaMm": [
+        -25.773,
+        31.516,
+        2.575
+      ],
+      "description": "大面积内部结构支架 (LIBREM5_BRACKET) 覆盖主板背面模块并锁附在中框预埋铜螺母 (LIBREM5_LUOMU_CU) 上。"
+    },
+    {
+      "id": "G6-4g-cover-closure",
+      "group": "G6_thermal_stack_and_brackets",
+      "type": "structural_mate",
+      "hard": true,
+      "source": "enclosure_covers",
+      "target": "modem_4g_m2",
+      "sourcePart": "LIBREM5_4G_COVER",
+      "params": {
+        "zBackMm": -6
+      },
+      "measuredStepGapMm": -0.577,
+      "measuredOverlapMm": 0.577,
+      "axisGapsMm": [
+        -30.007,
+        -42.008,
+        -0.577
+      ],
+      "centerDeltaMm": [
+        -16.531,
+        -3.427,
+        -1.973
+      ],
+      "description": "4G 模块小盖板罩在主板背面的 4G M.2 与 Wi-Fi M.2 区域上方 (Z=-6.0..-3.5)，形成独立防护与散热压紧面。"
+    },
+    {
+      "id": "G7-antenna-pbt-slit-keepout",
+      "group": "G7_rf_antenna_keepout",
+      "type": "rf_keepout",
+      "hard": true,
+      "source": "midframe_al_6063",
+      "target": "midframe_inserts",
+      "sourcePart": "LIBREM5_MF_AL_6063_T6_SOLID_4",
+      "targetPart": "LIBREM5_ANT_2_304_SOLID_1",
+      "params": {
+        "alSegmentCount": 5,
+        "pbtIsolator": "LIBREM5_PBT_40_GF",
+        "slitCount": 4
+      },
+      "measuredStepGapMm": 5.4,
+      "measuredOverlapMm": 0,
+      "axisGapsMm": [
+        5.4,
+        -3.2,
+        -0.1
+      ],
+      "centerDeltaMm": [
+        28.1,
+        -1.825,
+        -1.35
+      ],
+      "description": "铝合金中框被 PBT-40GF 切成 5 段独立金属段；顶部和底部的天线断缝处通过 9 颗不锈钢弹片 (ANT_1/ANT_2) 馈电，禁止金属屏蔽罩或电池钢片跨接断缝。"
+    }
+  ]
+}
