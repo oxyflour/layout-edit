@@ -53,7 +53,7 @@ test('1. buildStepSplitScene creates all 31 components across 5 categories withi
   }
 });
 
-test('2. Initial STEP split scene evaluates to 0 hard violations', () => {
+test('2. Initial STEP split scene evaluates to 0 hard violations and emits 3D dimension metadata', () => {
   const scene = buildStepSplitScene(manifest, constraintsDoc, libremLayout, rearFieldRaw);
   const res = evaluateScene(scene, rearField);
   assert.equal(
@@ -61,6 +61,13 @@ test('2. Initial STEP split scene evaluates to 0 hard violations', () => {
     0,
     `Expected 0 hard violations on initial STEP scene, got: ${JSON.stringify(res.violations)}`
   );
+  const pcbZ = res.constraintResults.find((r) => r.id === 'G4-main-pcb-z-stack');
+  assert.ok(pcbZ && Array.isArray(pcbZ.points) && pcbZ.points.length === 2, 'mount_z must emit 3D Z points');
+  assert.ok(pcbZ.dimValueText && pcbZ.dimSpecText, 'mount_z must emit dimension label text');
+
+  const batGap = res.constraintResults.find((r) => r.id === 'G5-battery-north-pcb-gap');
+  assert.ok(batGap && Array.isArray(batGap.points) && batGap.points.length === 2, 'min_gap must emit 3D points');
+  assert.ok(batGap.dimValueText && batGap.dimSpecText, 'min_gap must emit dimension label text');
 });
 
 test('3. Perturbing front_camera and battery_pack triggers expected constraints and solveLayout repairs to 0 hard violations', () => {

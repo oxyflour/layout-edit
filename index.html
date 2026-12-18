@@ -9,12 +9,9 @@
 <body>
   <div id="app">
     <header class="topbar">
-      <div class="brand">
+      <div class="brand" title="Phone Stackup Workbench · 通用组合长方体 + 约束求解 + 剩余空间填充">
         <span class="brand-dot"></span>
-        <div>
-          <div class="brand-title">Phone Stackup Workbench</div>
-          <div class="brand-sub" id="scene-subtitle">通用组合长方体 + 约束求解 + 剩余空间填充</div>
-        </div>
+        <span class="brand-title">Phone Stackup</span>
       </div>
 
       <div class="toolbar-group">
@@ -22,45 +19,27 @@
           <option value="librem5_cad">12 模组精简模式</option>
           <option value="librem5_step">STEP 31 组件 + 34 约束</option>
         </select>
-        <button class="btn" id="btn-undo" title="撤销 (Ctrl+Z)">撤销</button>
-        <button class="btn" id="btn-redo" title="重做 (Ctrl+Y)">重做</button>
+        <button class="btn" id="btn-undo" title="撤销 (Ctrl+Z)">↶</button>
+        <button class="btn" id="btn-redo" title="重做 (Ctrl+Y)">↷</button>
       </div>
 
       <div class="toolbar-group">
         <button class="btn btn-toggle active" id="btn-drag-mode" title="切换拖动时是否阻止穿模并沿边界滑动">
-          拖动: 阻挡吸附
+          阻挡吸附
         </button>
         <button class="btn btn-primary" id="btn-solve" title="自动求解修复碰撞与约束">
-          一键求解修复
+          一键求解
         </button>
         <button class="btn" id="btn-recompute-fill" title="重新计算所有自动填充模块">
-          重算自动填充
+          重算填充
         </button>
       </div>
 
-      <div class="toolbar-group">
-        <div class="segmented" id="view-switch">
-          <button class="seg-btn active" data-view="top">俯视 XY</button>
-          <button class="seg-btn" data-view="iso">3D 透视</button>
-          <button class="seg-btn" data-view="side">侧视 YZ</button>
-          <button class="seg-btn" data-view="front">前视 XZ</button>
-        </div>
-      </div>
-
-      <div class="toolbar-group">
-        <select class="select-sm" id="render-mode" title="显示模式">
-          <option value="overlay">组合盒 + CAD</option>
-          <option value="boxes">仅组合长方体</option>
-          <option value="cad">仅 CAD 模型</option>
-        </select>
-        <button class="btn btn-toggle active" id="btn-toggle-cover">后壳</button>
-      </div>
-
-      <div class="toolbar-group">
-        <button class="btn" id="btn-export">导出 JSON</button>
-        <button class="btn" id="btn-import" title="支持导入完整场景 JSON 或 librem5-constraints.v1 约束文件">导入场景/约束</button>
+      <div class="toolbar-group toolbar-right">
+        <button class="btn" id="btn-import" title="支持导入完整场景 JSON 或 librem5-constraints.v1 约束文件">导入</button>
         <input type="file" id="file-import" accept=".json,application/json" hidden />
-        <button class="btn btn-danger-ghost" id="btn-reset">重置示例</button>
+        <button class="btn" id="btn-export" title="导出当前布局为 JSON">导出</button>
+        <button class="btn btn-danger-ghost" id="btn-reset" title="重置为初始示例">重置</button>
       </div>
     </header>
 
@@ -110,8 +89,24 @@
 
         <div class="hud-toast" id="hud-toast" hidden></div>
 
+        <div class="viewport-dock">
+          <div class="segmented" id="view-switch">
+            <button class="seg-btn active" data-view="top">俯视 XY</button>
+            <button class="seg-btn" data-view="iso">3D 透视</button>
+            <button class="seg-btn" data-view="side">侧视 YZ</button>
+            <button class="seg-btn" data-view="front">前视 XZ</button>
+          </div>
+          <select class="select-sm" id="render-mode" title="显示模式">
+            <option value="overlay">组合盒 + CAD</option>
+            <option value="boxes">仅组合长方体</option>
+            <option value="cad">仅 CAD 模型</option>
+          </select>
+          <button class="btn btn-xs btn-toggle active" id="btn-toggle-cover">后壳</button>
+          <button class="btn btn-xs btn-toggle active" id="btn-toggle-dims" title="在 3D 视口中显示选中物体的外廓与约束关键尺寸">关键尺寸</button>
+        </div>
+
         <div class="hud-bottom">
-          <span>左键拖拽模组移动 XY · <b>Shift + 左键</b> 沿 Z 轴上下堆叠 · 右键或空白处旋转/平移 · 滚轮缩放 · <b>R</b> 旋转 90°</span>
+          <span>拖模组移 XY · <b>Shift+拖</b> 移 Z · 右键旋转/平移 · 滚轮缩放 · <b>R</b> 旋转 90°</span>
         </div>
       </section>
 
@@ -128,6 +123,7 @@
           <div class="panel-header">
             <span>空间约束规则 (<span id="constraint-count">0</span>)</span>
             <div style="display:flex;gap:4px;align-items:center">
+              <button class="btn btn-xs btn-toggle" id="btn-filter-selected-rules" title="仅显示与当前选中模组相关的约束">仅看选中</button>
               <select class="select-xs" id="constraint-group-filter" hidden title="按约束分组过滤">
                 <option value="all">全部分组</option>
               </select>

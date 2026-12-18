@@ -42,22 +42,23 @@ html, body {
 
 /* Topbar */
 .topbar {
-  height: 46px;
-  padding: 0 12px;
+  min-height: 42px;
+  height: auto;
+  padding: 5px 12px;
   background: #0d1626;
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
   flex-shrink: 0;
-  overflow-x: auto;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-right: 6px;
+  gap: 7px;
+  margin-right: 4px;
   flex-shrink: 0;
 }
 
@@ -87,6 +88,10 @@ html, body {
   padding-left: 8px;
   border-left: 1px solid var(--border);
   flex-shrink: 0;
+}
+
+.toolbar-right {
+  margin-left: auto;
 }
 
 .btn {
@@ -467,23 +472,40 @@ input:focus, select:focus {
   overflow: hidden;
 }
 
+.overlay-leaders {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
 .dist-tag {
   position: absolute;
   transform: translate(-50%, -50%);
-  padding: 1px 5px;
-  border-radius: 3px;
+  padding: 2px 6px;
+  border-radius: 4px;
   font-family: var(--mono);
   font-size: 10px;
   font-weight: 600;
   white-space: nowrap;
-  background: rgba(11, 19, 32, 0.9);
+  background: rgba(11, 19, 32, 0.92);
   border: 1px solid var(--emerald);
   color: #a7f3d0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.dist-tag.dim {
+  border-color: var(--accent);
+  color: #bae6fd;
 }
 
 .dist-tag.err {
   border-color: var(--red);
   color: #fecaca;
+}
+
+.rule-card.connected {
+  border-color: rgba(56, 189, 248, 0.75);
+  background: rgba(56, 189, 248, 0.08);
 }
 
 .hud-toast {
@@ -502,19 +524,41 @@ input:focus, select:focus {
   z-index: 10;
 }
 
+.viewport-dock {
+  position: absolute;
+  bottom: 38px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  background: rgba(13, 22, 38, 0.88);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  max-width: calc(100% - 20px);
+  flex-wrap: wrap;
+  justify-content: center;
+  z-index: 5;
+}
+
 .hud-bottom {
   position: absolute;
-  bottom: 10px;
+  bottom: 8px;
   left: 50%;
   transform: translateX(-50%);
   background: rgba(13, 22, 38, 0.85);
   border: 1px solid var(--border);
   border-radius: 999px;
-  padding: 4px 12px;
+  padding: 3px 12px;
   font-size: 11px;
   color: var(--text-muted);
   pointer-events: none;
+  max-width: calc(100% - 20px);
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Right Inspector */

@@ -68,13 +68,19 @@ function measureRuleGap(modA, modB, rule) {
  * Evaluate a single user constraint between module(s) in `byId`.
  */
 export function evaluateConstraint(rule, scene, byId, decodedRearField, context = null) {
+  const idA = rule.a ?? rule.source ?? rule.target;
+  const idB = rule.b ?? rule.target ?? rule.refModule;
   const base = {
     id: rule.id,
     type: rule.type,
     hard: rule.hard !== false,
+    peerA: idA,
+    peerB: idB,
     satisfied: true,
     actualMm: 0,
     targetText: '',
+    dimValueText: '',
+    dimSpecText: '',
     message: '',
     points: null,
   };
@@ -82,9 +88,6 @@ export function evaluateConstraint(rule, scene, byId, decodedRearField, context 
   if (!rule.enabled) {
     return { ...base, disabled: true, targetText: '已禁用' };
   }
-
-  const idA = rule.a ?? rule.source;
-  const idB = rule.b ?? rule.target;
 
   if (rule.type === 'global_non_overlap') {
     const minMm = rule.params?.minGapMm ?? scene.settings?.globalMinGapMm ?? 0.18;
@@ -95,6 +98,8 @@ export function evaluateConstraint(rule, scene, byId, decodedRearField, context 
       satisfied,
       actualMm: count,
       targetText: `所有非豁免件净距 >= ${minMm.toFixed(2)} mm`,
+      dimValueText: count === 0 ? '净距合格' : `${count} 处冲突`,
+      dimSpecText: `≥${minMm.toFixed(2)} mm`,
       message: satisfied ? '' : `存在 ${count} 处干涉或净距不足 (< ${minMm.toFixed(2)} mm)`,
       points: null,
     };
@@ -128,17 +133,21 @@ export function evaluateConstraint(rule, scene, byId, decodedRearField, context 
 
     let satisfied = true;
     let targetText = '';
+    let dimSpecText = '';
     if (rule.type === 'min_gap') {
       satisfied = actualMm >= minMm - 1e-3;
       targetText = `>= ${minMm.toFixed(2)} mm`;
+      dimSpecText = `≥${minMm.toFixed(2)}`;
       if (!satisfied) base.message = `${idA} 与 ${idB} 间距 ${actualMm.toFixed(2)} < ${minMm} mm`;
     } else if (rule.type === 'max_gap') {
       satisfied = actualMm <= maxMm + 1e-3;
       targetText = `<= ${maxMm.toFixed(2)} mm`;
+      dimSpecText = `≤${maxMm.toFixed(2)}`;
       if (!satisfied) base.message = `${idA} 与 ${idB} 距离 ${actualMm.toFixed(2)} > ${maxMm} mm`;
     } else {
       satisfied = actualMm >= minMm - 1e-3 && actualMm <= maxMm + 1e-3;
       targetText = `${minMm.toFixed(2)} ~ ${maxMm.toFixed(2)} mm`;
+      dimSpecText = `${minMm.toFixed(1)}~${maxMm.toFixed(1)}`;
       if (!satisfied) {
         base.message = `${idA} 与 ${idB} 间距 ${actualMm.toFixed(2)} 超出 [${minMm}, ${maxMm}] mm`;
       }
@@ -149,6 +158,8 @@ export function evaluateConstraint(rule, scene, byId, decodedRearField, context 
       satisfied,
       actualMm,
       targetText,
+      dimValueText: `${actualMm.toFixed(2)} mm`,
+      dimSpecText,
       points: [pA, pB],
     };
   }
@@ -180,6 +191,8 @@ export function evaluateConstraint(rule, scene, byId, decodedRearField, context 
       satisfied,
       actualMm: drift,
       targetText: `对位漂移 <= ${tol.toFixed(2)} mm`,
+      dimValueText: `Δ${drift.toFixed(2)} mm`,
+      dimSpecText: `≤${tol.toFixed(2)}`,
       message: satisfied ? '' : `${rule.id}: ${idA} 与 ${idB} 基准偏离 ${drift.toFixed(2)} > ${tol} mm`,
       points: [cA, cB],
     };
@@ -208,6 +221,8 @@ export function evaluateConstraint(rule, scene, byId, decodedRearField, context 
       satisfied,
       actualMm: gapRes.gap,
       targetText: `配合间距 <= ${maxGap.toFixed(2)} mm`,
+      dimValueText: `${gapRes.gap.toFixed(2)} mm`,
+      dimSpecText: `≤${maxGap.toFixed(2)}`,
       message: satisfied ? '' : `${rule.id}: ${idA} 与 ${idB} 脱离配合 (${gapRes.gap.toFixed(2)} > ${maxGap} mm)`,
       points: [gapRes.pA, gapRes.pB],
     };
@@ -219,39 +234,47 @@ export function evaluateConstraint(rule, scene, byId, decodedRearField, context 
     if (!modA || !modA.visible) {
       return { ...base, satisfied: true, targetText: '对象隐藏或不存在' };
     }
+    const bay = rule.params?.bayBoundsWorkbenchMm || null;
     if (modA.kind === 'fill') {
       const ok = modA.fillMetrics?.feasible !== false;
+      const b = getModuleBounds(modA);
+      const c = boxCenter(b);
       return {
         ...base,
         satisfied: ok,
         actualMm: modA.fillMetrics?.areaMm2 ?? 0,
         targetText: '自动填充可行',
+        dimValueText: `${(b.max[0] - b.min[0]).toFixed(1)}×${(b.max[1] - b.min[1]).toFixed(1)} mm`,
+        dimSpecText: '仓位自动填充',
+        bayBoundsWorkbenchMm: bay,
         message: ok ? '' : `${idA} 电池仓无可用剩余空间`,
-        points: null,
+        points: ok ? [c, c] : null,
       };
     }
-    const bay = rule.params?.bayBoundsWorkbenchMm;
     if (bay) {
       const b = getModuleBounds(modA);
       const tol = 0.5;
-      const out =
-        Math.max(
-          0,
-          bay.xRange[0] - tol - b.min[0],
-          b.max[0] - (bay.xRange[1] + tol),
-          bay.yRange[0] - tol - b.min[1],
-          b.max[1] - (bay.yRange[1] + tol),
-          bay.zRange[0] - tol - b.min[2],
-          b.max[2] - (bay.zRange[1] + tol)
-        );
+      const out = Math.max(
+        0,
+        bay.xRange[0] - tol - b.min[0],
+        b.max[0] - (bay.xRange[1] + tol),
+        bay.yRange[0] - tol - b.min[1],
+        b.max[1] - (bay.yRange[1] + tol),
+        bay.zRange[0] - tol - b.min[2],
+        b.max[2] - (bay.zRange[1] + tol)
+      );
       const satisfied = out <= 1e-3;
+      const c = boxCenter(b);
       return {
         ...base,
         satisfied,
         actualMm: out,
         targetText: '电池包在允许仓位内',
+        dimValueText: `${(b.max[0] - b.min[0]).toFixed(1)}×${(b.max[1] - b.min[1]).toFixed(1)}×${(b.max[2] - b.min[2]).toFixed(1)} mm`,
+        dimSpecText: '仓位包络',
+        bayBoundsWorkbenchMm: bay,
         message: satisfied ? '' : `${idA} 超出电池仓可用空间 (${out.toFixed(2)} mm)`,
-        points: modB ? [boxCenter(b), boxCenter(getModuleBounds(modB))] : null,
+        points: modB ? [c, boxCenter(getModuleBounds(modB))] : [c, c],
       };
     }
     return base;
@@ -274,13 +297,16 @@ export function evaluateConstraint(rule, scene, byId, decodedRearField, context 
         minKeepoutGap = Math.min(minKeepoutGap, aabbGap3D(wb, targetBox).gap);
       }
     }
-    const satisfied = minKeepoutGap >= -1e-3;
+    const actual = Number.isFinite(minKeepoutGap) ? minKeepoutGap : gapRes.gap;
+    const satisfied = actual >= -1e-3;
     return {
       ...base,
       satisfied,
-      actualMm: Number.isFinite(minKeepoutGap) ? minKeepoutGap : gapRes.gap,
+      actualMm: actual,
       targetText: '断缝天线弹片净距 >= 0 mm',
-      message: satisfied ? '' : `${rule.id}: 金属件侵入天线断缝馈电弹片区 (${minKeepoutGap.toFixed(2)} mm)`,
+      dimValueText: `${actual.toFixed(2)} mm`,
+      dimSpecText: '≥0.00 (RF)',
+      message: satisfied ? '' : `${rule.id}: 金属件侵入天线断缝馈电弹片区 (${actual.toFixed(2)} mm)`,
       points: [gapRes.pA, gapRes.pB],
     };
   }
@@ -303,6 +329,8 @@ export function evaluateConstraint(rule, scene, byId, decodedRearField, context 
       satisfied,
       actualMm: Math.abs(diff),
       targetText: `${(rule.axis || 'x').toUpperCase()} ${rule.anchor || 'center'} 偏差 <= 0.15 mm`,
+      dimValueText: `Δ${(rule.axis || 'x').toUpperCase()} ${Math.abs(diff).toFixed(2)} mm`,
+      dimSpecText: '≤0.15',
       message: satisfied
         ? ''
         : `${rule.a} 与 ${rule.b} ${(rule.axis || 'x').toUpperCase()} 轴未对齐 (偏差 ${diff.toFixed(2)} mm)`,
@@ -316,9 +344,13 @@ export function evaluateConstraint(rule, scene, byId, decodedRearField, context 
       return { ...base, satisfied: true, targetText: '对象隐藏或不存在' };
     }
     const b = getModuleBounds(mod);
+    const cx = (b.min[0] + b.max[0]) * 0.5;
+    const cy = (b.min[1] + b.max[1]) * 0.5;
     const offset = rule.offsetMm ?? 0.2;
     let diff = 0;
     let targetZ = 0;
+    let refZ = 0;
+    let actualZ = b.min[2];
 
     if (rule.mode === 'fixed_z' && Number.isFinite(rule.baselineMinZ)) {
       targetZ = rule.baselineMinZ;
@@ -329,28 +361,39 @@ export function evaluateConstraint(rule, scene, byId, decodedRearField, context 
         satisfied,
         actualMm: Math.abs(diff),
         targetText: `Z 底面 = ${targetZ.toFixed(2)} ±0.25 mm`,
+        dimValueText: `Z ${b.min[2].toFixed(2)} mm`,
+        dimSpecText: `目标 ${targetZ.toFixed(2)}±0.25`,
         message: satisfied ? '' : `${rule.target} Z 安装基准偏差 ${diff.toFixed(2)} mm`,
-        points: null,
+        points: [
+          [cx, cy, 0],
+          [cx, cy, b.min[2]],
+        ],
       };
     } else if (rule.mode === 'rear_cover') {
       const floorZ = decodedRearField
         ? decodedRearField.sampleFloorZ(mod.pose.x, mod.pose.y)
         : scene.envelope?.zRange?.[0] ?? 0;
       const effectiveFloor = Number.isFinite(floorZ) && floorZ < 50 ? floorZ : 0;
+      refZ = effectiveFloor;
       targetZ = effectiveFloor + offset;
       diff = b.min[2] - targetZ;
+      actualZ = b.min[2];
     } else if (rule.mode === 'above_module' && rule.refModule) {
       const ref = byId.get(rule.refModule);
       if (!ref) return { ...base, satisfied: true, targetText: '参考模组不存在' };
       const rb = getModuleBounds(ref);
+      refZ = rb.max[2];
       targetZ = rb.max[2] + offset;
       diff = b.min[2] - targetZ;
+      actualZ = b.min[2];
     } else if (rule.mode === 'below_module' && rule.refModule) {
       const ref = byId.get(rule.refModule);
       if (!ref) return { ...base, satisfied: true, targetText: '参考模组不存在' };
       const rb = getModuleBounds(ref);
+      refZ = rb.min[2];
       targetZ = rb.min[2] - offset;
       diff = b.max[2] - targetZ;
+      actualZ = b.max[2];
     }
 
     const satisfied = Math.abs(diff) <= 0.15;
@@ -359,8 +402,13 @@ export function evaluateConstraint(rule, scene, byId, decodedRearField, context 
       satisfied,
       actualMm: Math.abs(diff),
       targetText: `Z 贴合偏差 <= 0.15 mm`,
+      dimValueText: `ΔZ ${(actualZ - refZ).toFixed(2)} mm`,
+      dimSpecText: `偏移 ${offset.toFixed(2)}±0.15`,
       message: satisfied ? '' : `${rule.target} Z 基准贴合偏差 ${diff.toFixed(2)} mm`,
-      points: null,
+      points: [
+        [cx, cy, refZ],
+        [cx, cy, actualZ],
+      ],
     };
   }
 

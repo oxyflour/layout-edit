@@ -50,6 +50,21 @@ const LOCKED_COMPONENTS = new Set([
   'display_lcm',
 ]);
 
+const STEP_TO_CAD_MESH_MAP = {
+  display_lcm: { cadId: 'screen' },
+  main_pcb_bare: { cadId: 'main', fitCadToDims: true },
+  battery_pack: { cadId: 'battery', fitCadToDims: true },
+  usb_subboard_bare: { cadId: 'bottom' },
+  wifi_m2_2230: { cadId: 'wifi' },
+  modem_4g_m2: { cadId: 'modem' },
+  front_camera: { cadId: 'frontcam', cadOffset: [0, -4.22, 0] },
+  rear_camera: { cadId: 'rearcam', cadOffset: [0.63, 0, 0.89] },
+  als_led_flash: { cadId: 'als' },
+  earpiece: { cadId: 'earpiece' },
+  speaker_box: { cadId: 'speaker' },
+  sim_sd_assembly: { cadId: 'sim' },
+};
+
 const STEP_TO_CAD_MAP = {
   display_lcm: 'screen',
   main_pcb_bare: 'main',
@@ -302,6 +317,7 @@ export function buildStepSplitScene(
     if (r.target && r.targetPart) referencedParts.add(`${r.target}::${r.targetPart}`);
   }
 
+  const cadById = new Map((libremLayout?.modules || []).map((m) => [m.id, m]));
   const templates = {};
   const modules = [];
 
@@ -309,6 +325,12 @@ export function buildStepSplitScene(
     const { localBoxes, partLocalBoxes } = buildComponentBoxes(comp, referencedParts);
     const color = COMP_COLORS[comp.id] || '#6ec6ff';
     const center = comp.centerWorkbenchMm || [0, 0, 7.5];
+    const meshSpec = STEP_TO_CAD_MESH_MAP[comp.id];
+    const cadTpl = meshSpec ? cadById.get(meshSpec.cadId) : null;
+    const sources = (cadTpl?.sources || [])
+      .filter((s) => s.mesh_pos && s.mesh_idx)
+      .map((s) => ({ id: s.id, mesh_pos: s.mesh_pos, mesh_idx: s.mesh_idx }));
+    const hasCadMesh = sources.length > 0;
 
     templates[comp.id] = {
       id: comp.id,
@@ -316,11 +338,14 @@ export function buildStepSplitScene(
       color,
       category: comp.category,
       dims_mm: comp.dimsMm ? [...comp.dimsMm] : [10, 10, 2],
+      cadSourceDims: cadTpl?.dims_mm ? [...cadTpl.dims_mm] : null,
+      fitCadToDims: Boolean(meshSpec?.fitCadToDims),
+      cadOffset: meshSpec?.cadOffset || [0, 0, 0],
       localBoxes,
       partLocalBoxes,
       datums: { origin: [0, 0, 0] },
-      sources: [],
-      hasCadMesh: false,
+      sources,
+      hasCadMesh,
     };
 
     const isBattery = comp.id === 'battery_pack';
@@ -357,7 +382,7 @@ export function buildStepSplitScene(
             }
           : null,
         datums: { origin: [0, 0, 0] },
-        hasCadMesh: false,
+        hasCadMesh,
       })
     );
   }

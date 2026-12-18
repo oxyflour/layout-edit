@@ -72,6 +72,7 @@ async function boot() {
 
   let categoryFilter = 'all';
   let constraintGroupFilter = 'all';
+  let filterSelectedRules = false;
   let selectedId =
     scene.modules.find((m) => m.id === 'battery' || m.id === 'battery_pack')?.id ||
     scene.modules[0]?.id ||
@@ -166,6 +167,7 @@ async function boot() {
       selectedId = modId;
       viewport.updateState(scene, evalData, selectedId);
       renderInstances();
+      renderConstraints();
       renderInspector();
     },
     onDragStart: () => {
@@ -297,6 +299,7 @@ async function boot() {
         selectedId = m.id;
         viewport.updateState(scene, evalData, selectedId);
         renderInstances();
+        renderConstraints();
         renderInspector();
       });
 
@@ -740,12 +743,26 @@ async function boot() {
       constraintGroupFilter = 'all';
     }
 
-    const filtered =
+    let filtered =
       constraintGroupFilter === 'all'
-        ? scene.constraints
+        ? [...scene.constraints]
         : scene.constraints.filter((c) => c.group === constraintGroupFilter);
+
+    const isRuleConnected = (c) => {
+      if (!selectedId) return false;
+      const aId = c.a ?? c.source ?? c.target;
+      const bId = c.b ?? c.target ?? c.refModule;
+      return aId === selectedId || bId === selectedId;
+    };
+
+    if (filterSelectedRules && selectedId) {
+      filtered = filtered.filter(isRuleConnected);
+    } else if (selectedId) {
+      filtered.sort((x, y) => Number(isRuleConnected(y)) - Number(isRuleConnected(x)));
+    }
+
     $('constraint-count').textContent =
-      constraintGroupFilter === 'all'
+      filtered.length === scene.constraints.length
         ? String(scene.constraints.length)
         : `${filtered.length}/${scene.constraints.length}`;
     const byRuleId = new Map((evalData.constraintResults || []).map((r) => [r.id, r]));
@@ -758,6 +775,7 @@ async function boot() {
 
     for (const c of filtered) {
       const res = byRuleId.get(c.id);
+      const connected = isRuleConnected(c);
       const cls = !c.enabled
         ? ''
         : res?.satisfied
@@ -773,7 +791,7 @@ async function boot() {
           : `${aId} ↔ ${bId} (${c.type})`;
 
       const card = document.createElement('div');
-      card.className = `rule-card ${cls}`;
+      card.className = `rule-card ${cls}${connected ? ' connected' : ''}`;
       card.innerHTML = `
         <div class="rule-top">
           <span class="rule-title">${esc(title)}</span>
@@ -829,6 +847,7 @@ async function boot() {
           selectedId = targetId;
           viewport.updateState(scene, evalData, selectedId);
           renderInstances();
+          renderConstraints();
           renderInspector();
         }
       });
@@ -898,7 +917,7 @@ async function boot() {
   $('btn-drag-mode').addEventListener('click', (e) => {
     enforceHardDrag = !enforceHardDrag;
     e.target.classList.toggle('active', enforceHardDrag);
-    e.target.textContent = enforceHardDrag ? '拖动: 阻挡吸附' : '拖动: 自由标红';
+    e.target.textContent = enforceHardDrag ? '阻挡吸附' : '自由标红';
   });
 
   $('btn-solve').addEventListener('click', () => {
@@ -927,12 +946,27 @@ async function boot() {
 
   $('render-mode').addEventListener('change', (e) => {
     viewport.setRenderMode(e.target.value);
+    if (e.target.value === 'cad' && activePreset === 'librem5_step') {
+      showToast('仅 CAD 模式：已隐藏无网格部件的盒代理，仅显示已绑定 CAD 网格的组件');
+    }
   });
 
   $('btn-toggle-cover').addEventListener('click', (e) => {
     const next = !e.target.classList.contains('active');
     e.target.classList.toggle('active', next);
     viewport.setShowCover(next);
+  });
+
+  $('btn-toggle-dims').addEventListener('click', (e) => {
+    const next = !e.target.classList.contains('active');
+    e.target.classList.toggle('active', next);
+    viewport.setShowDimensions(next);
+  });
+
+  $('btn-filter-selected-rules').addEventListener('click', (e) => {
+    filterSelectedRules = !filterSelectedRules;
+    e.target.classList.toggle('active', filterSelectedRules);
+    renderConstraints();
   });
 
   $('btn-add-custom').addEventListener('click', () => spawnModuleFromTemplate('custom_block'));
